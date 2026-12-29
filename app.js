@@ -59,7 +59,9 @@
     arrow: '<path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/>',
     expand: '<path d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15"/>',
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
-    checkSm: '<path d="M5 12.5l4.2 4.2L19 7"/>'
+    checkSm: '<path d="M5 12.5l4.2 4.2L19 7"/>',
+    prev: '<path d="M14.5 6l-6 6 6 6"/>',
+    next: '<path d="M9.5 6l6 6-6 6"/>'
   };
 
   function icon(name, cls) {
@@ -157,6 +159,271 @@
     cardRows.innerHTML = card.rows.map(function (r) {
       return "<div class=\"hero-card-row\"><dt>" + esc(r.label) + "</dt><dd>" + esc(r.value) + "</dd></div>";
     }).join("");
+  }
+
+  /* ───────────── 2-2. 명예의 전당 · 합격 실적 ───────────── */
+  var results = D.results || {};
+  setText("resultsEyebrow", results.eyebrow);
+  setText("resultsTitle", results.title);
+  setText("resultsSub", results.subtitle);
+  setText("resultsBoardTitle", results.boardTitle);
+  setText("resultsBoardNote", results.boardNote);
+  setText("resultsGalleryTitle", results.galleryTitle);
+  setText("resultsGallerySub", results.gallerySubtitle);
+  setText("resultsNote", results.note);
+
+  // 내신·수능 핵심 문구 (2열 포인트 카드)
+  var resultsPhrases = $("resultsPhrases");
+  if (resultsPhrases && Array.isArray(results.phrases)) {
+    resultsPhrases.innerHTML = results.phrases.map(function (p) {
+      return '<article class="results-phrase">' +
+        '<span class="results-phrase-tag">' + esc(p.tag) + '</span>' +
+        '<p class="results-phrase-title">' + esc(p.title) + '</p>' +
+        '<p class="results-phrase-body">' + esc(p.body) + '</p>' +
+        '</article>';
+    }).join("");
+  }
+
+  // 년도별 합격 대학 · 학과 명단 보드 (최신순)
+  function shortAdmission(text) {
+    return String(text || "").replace(/^\d{4}학년도\s*/, "");
+  }
+
+  var resultsBoard = $("resultsBoard");
+  if (resultsBoard && Array.isArray(results.board)) {
+    resultsBoard.innerHTML = results.board.map(function (yr) {
+      var list = Array.isArray(yr.items) ? yr.items : [];
+      return '<article class="result-year">' +
+        '<header class="result-year-head">' +
+          '<span class="result-year-num">' + esc(yr.year) + '</span>' +
+          '<span class="result-year-count">' + list.length + esc(results.boardCountSuffix || "건") + '</span>' +
+        '</header>' +
+        '<ul class="result-list">' +
+        list.map(function (r) {
+          var adm = shortAdmission(r.admissionType);
+          return '<li class="result-row">' +
+            '<span class="result-univ">' + esc(r.university) + '</span>' +
+            '<span class="result-main">' +
+              '<span class="result-dept">' + esc(r.department) + '</span>' +
+              (adm ? '<span class="result-adm">' + esc(adm) + '</span>' : '') +
+            '</span>' +
+          '</li>';
+        }).join("") +
+        '</ul>' +
+      '</article>';
+    }).join("");
+  }
+
+  // 합격증 갤러리 + 년도·유형 필터 + 라이트박스
+  var resultItems = Array.isArray(results.items) ? results.items : [];
+  var resultTypeLabels = results.typeLabels || { notice: "합격통지서", card: "축하카드" };
+  var resultState = { year: "all", type: "all" };
+  var resultYearFilters = $("resultYearFilters");
+  var resultTypeFilters = $("resultTypeFilters");
+  var resultsGrid = $("resultsGrid");
+  var resultsCount = $("resultsCount");
+  var resultsEmpty = $("resultsEmpty");
+
+  function resultYears() {
+    var seen = {};
+    var ys = [];
+    resultItems.forEach(function (it) {
+      if (!seen[it.year]) { seen[it.year] = true; ys.push(String(it.year)); }
+    });
+    ys.sort(function (a, b) { return Number(b) - Number(a); });
+    return ys;
+  }
+
+  function countResults(year, type) {
+    return resultItems.filter(function (it) {
+      if (year !== "all" && String(it.year) !== String(year)) return false;
+      if (type !== "all" && it.type !== type) return false;
+      return true;
+    }).length;
+  }
+
+  function filteredResults() {
+    return resultItems.filter(function (it) {
+      if (resultState.year !== "all" && String(it.year) !== String(resultState.year)) return false;
+      if (resultState.type !== "all" && it.type !== resultState.type) return false;
+      return true;
+    });
+  }
+
+  function resultAlt(it) {
+    var label = resultTypeLabels[it.type] || "";
+    return it.year + "학년도 " + it.university + " " + it.department + " " + label +
+      (it.note ? " — " + it.note : "") + " (개인정보 가림 처리)";
+  }
+
+  function renderResultFilters() {
+    if (resultYearFilters) {
+      var yearTabs = [{ id: "all", label: results.filterAllLabel || "전체" }].concat(resultYears().map(function (y) {
+        return { id: y, label: y };
+      }));
+      resultYearFilters.innerHTML = yearTabs.map(function (t) {
+        var active = String(resultState.year) === t.id;
+        var n = countResults(t.id, resultState.type);
+        return '<button class="results-tab' + (active ? " is-active" : "") + '" type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" data-result-year="' + esc(t.id) + '">' +
+          '<span>' + esc(t.label) + '</span>' +
+          '<span class="results-tab-count">' + n + '</span>' +
+          '</button>';
+      }).join("");
+    }
+    if (resultTypeFilters) {
+      var typeTabs = [{ id: "all", label: results.typeAllLabel || "전체" }];
+      Object.keys(resultTypeLabels).forEach(function (k) {
+        typeTabs.push({ id: k, label: resultTypeLabels[k] });
+      });
+      resultTypeFilters.innerHTML = typeTabs.map(function (t) {
+        var active = String(resultState.type) === t.id;
+        var n = countResults(resultState.year, t.id);
+        return '<button class="results-tab' + (active ? " is-active" : "") + '" type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" data-result-type="' + esc(t.id) + '">' +
+          '<span>' + esc(t.label) + '</span>' +
+          '<span class="results-tab-count">' + n + '</span>' +
+          '</button>';
+      }).join("");
+    }
+  }
+
+  function renderResultGrid() {
+    if (!resultsGrid) return;
+    var list = filteredResults();
+    if (resultsCount) resultsCount.textContent = list.length + "장 표시 · 전체 " + resultItems.length + "장";
+    if (!list.length) {
+      resultsGrid.innerHTML = "";
+      if (resultsEmpty) {
+        resultsEmpty.hidden = false;
+        resultsEmpty.textContent = results.emptyText || "선택하신 조건의 합격증이 없습니다.";
+      }
+      return;
+    }
+    if (resultsEmpty) resultsEmpty.hidden = true;
+    resultsGrid.innerHTML = list.map(function (it) {
+      var label = resultTypeLabels[it.type] || "";
+      return '<article class="result-card-wrap">' +
+        '<button class="result-card" type="button" data-result="' + esc(it.id) + '" aria-haspopup="dialog" aria-label="' + esc(it.year + "학년도 " + it.university + " " + it.department + " " + label + " 크게 보기") + '">' +
+          '<span class="result-thumb">' +
+            '<img src="' + esc(it.src) + '" alt="' + esc(resultAlt(it)) + '" width="' + esc(it.w) + '" height="' + esc(it.h) + '" loading="lazy" decoding="async">' +
+            '<span class="result-zoom" aria-hidden="true">' + icon("expand") + '</span>' +
+          '</span>' +
+          '<span class="result-card-body">' +
+            '<span class="result-card-meta">' +
+              '<span class="result-card-year">' + esc(it.year) + '</span>' +
+              '<span class="result-card-type result-card-type--' + esc(it.type) + '">' + esc(label) + '</span>' +
+            '</span>' +
+            '<span class="result-card-univ">' + esc(it.university) + '</span>' +
+            '<span class="result-card-dept">' + esc(it.department) + '</span>' +
+            (it.note ? '<span class="result-card-note">' + esc(it.note) + '</span>' : '') +
+          '</span>' +
+        '</button>' +
+      '</article>';
+    }).join("");
+  }
+
+  renderResultFilters();
+  renderResultGrid();
+
+  if (resultYearFilters) {
+    resultYearFilters.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-result-year]");
+      if (!btn) return;
+      resultState.year = btn.getAttribute("data-result-year");
+      renderResultFilters();
+      renderResultGrid();
+    });
+  }
+  if (resultTypeFilters) {
+    resultTypeFilters.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-result-type]");
+      if (!btn) return;
+      resultState.type = btn.getAttribute("data-result-type");
+      renderResultFilters();
+      renderResultGrid();
+    });
+  }
+
+  // 합격증 라이트박스 (이전/다음 · ESC 닫기)
+  var resultLightbox = $("resultLightbox");
+  var resultLightboxImg = $("resultLightboxImg");
+  var resultLightboxCaption = $("resultLightboxCaption");
+  var resultLightboxCounter = $("resultLightboxCounter");
+  var resultLightboxClose = $("resultLightboxClose");
+  var resultLightboxPrev = $("resultLightboxPrev");
+  var resultLightboxNext = $("resultLightboxNext");
+  var resultLbList = [];
+  var resultLbIndex = 0;
+
+  if (resultLightboxClose) resultLightboxClose.innerHTML = icon("close");
+  if (resultLightboxPrev) resultLightboxPrev.innerHTML = icon("prev");
+  if (resultLightboxNext) resultLightboxNext.innerHTML = icon("next");
+
+  function showResultLightbox(index) {
+    if (!resultLbList.length || !resultLightboxImg) return;
+    var n = resultLbList.length;
+    resultLbIndex = ((index % n) + n) % n;
+    var it = resultLbList[resultLbIndex];
+    var label = resultTypeLabels[it.type] || "";
+    resultLightboxImg.src = it.src;
+    resultLightboxImg.alt = resultAlt(it);
+    if (resultLightboxCaption) {
+      resultLightboxCaption.textContent = it.year + "학년도 · " + it.university + " " + it.department + " · " + label +
+        (it.note ? " (" + it.note + ")" : "");
+    }
+    if (resultLightboxCounter) resultLightboxCounter.textContent = (resultLbIndex + 1) + " / " + n;
+  }
+
+  function openResultLightbox(id) {
+    if (!resultLightbox) return;
+    var pool = filteredResults();
+    var idx = -1;
+    pool.forEach(function (it, i) { if (String(it.id) === String(id)) idx = i; });
+    if (idx < 0) {
+      pool = resultItems;
+      pool.forEach(function (it, i) { if (String(it.id) === String(id)) idx = i; });
+    }
+    if (idx < 0) return;
+    resultLbList = pool;
+    showResultLightbox(idx);
+    if (typeof resultLightbox.showModal === "function") {
+      if (!resultLightbox.open) resultLightbox.showModal();
+    } else {
+      resultLightbox.setAttribute("open", "");
+    }
+    document.documentElement.classList.add("is-lightbox-open");
+  }
+
+  function closeResultLightbox() {
+    if (!resultLightbox) return;
+    if (typeof resultLightbox.close === "function" && resultLightbox.open) resultLightbox.close();
+    else resultLightbox.removeAttribute("open");
+    document.documentElement.classList.remove("is-lightbox-open");
+  }
+
+  if (resultLightbox) {
+    resultLightbox.addEventListener("close", function () {
+      document.documentElement.classList.remove("is-lightbox-open");
+    });
+    resultLightbox.addEventListener("click", function (e) {
+      if (e.target === resultLightbox) closeResultLightbox();
+    });
+  }
+  if (resultLightboxClose) resultLightboxClose.addEventListener("click", closeResultLightbox);
+  if (resultLightboxPrev) resultLightboxPrev.addEventListener("click", function () { showResultLightbox(resultLbIndex - 1); });
+  if (resultLightboxNext) resultLightboxNext.addEventListener("click", function () { showResultLightbox(resultLbIndex + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (!resultLightbox || !resultLightbox.open) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); showResultLightbox(resultLbIndex - 1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); showResultLightbox(resultLbIndex + 1); }
+  });
+
+  if (resultsGrid) {
+    resultsGrid.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-result]");
+      if (!btn) return;
+      e.preventDefault();
+      openResultLightbox(btn.getAttribute("data-result"));
+    });
   }
 
   /* ───────────── 3. 핵심 특징 ───────────── */

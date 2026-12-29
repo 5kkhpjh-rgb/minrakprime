@@ -35,11 +35,12 @@ window.SITE_DATA = {
 
   /* ─────────────────────────────────────────────────────────────
      2. 상단 고정 메뉴
-     · href 는 아래 섹션 id 와 연결됩니다. (#program, #notices, #study, #channels, #location)
+     · href 는 아래 섹션 id 와 연결됩니다. (#results, #program, #notices, #study, #channels, #location)
      · 메뉴 이름이나 순서를 바꾸고 싶으면 links 안의 항목을 고치거나 옮기세요.
      ───────────────────────────────────────────────────────────── */
   nav: {
     links: [
+      { label: "합격실적", href: "#results" },                     // 년도별 합격 명단 + 합격증 갤러리
       { label: "초등부", href: "#study", filter: "elementary" }, // 자료실로 이동 + 초등부 탭 자동 선택
       { label: "중·고등부", href: "#program" },                  // 과정 안내(고등부·중등부)로 이동
       { label: "입시자료", href: "#notices" },
@@ -90,6 +91,147 @@ window.SITE_DATA = {
       ],
       footNote: "경기도 의정부시 민락동 오목로225번길 140 성산타워 501호",
     },
+  },
+
+  /* ─────────────────────────────────────────────────────────────
+     3-2. 명예의 전당 · 합격 실적 (년도별 명단 보드 + 합격증 갤러리)
+     -------------------------------------------------------------------------
+     · board  : 년도별 합격 대학·학과 명단 (최신순). 통지서·축하카드 쌍은 1건으로 합쳐
+                유니크 33건이며, 학생 실명·학교·생년월일·수험번호는 넣지 않습니다.
+     · items  : 가림 처리된 합격증 원본 이미지 39장 (합격통지서 33 + 축하카드 6)
+     · type   : "notice" = 합격통지서 / "card" = 축하카드
+     · note   : 원본에 모집단위가 비어 있어 카드 기준 학과명을 함께 적는 경우의 안내
+     ───────────────────────────────────────────────────────────── */
+  results: {
+    eyebrow: "HONOR ROLL",
+    title: "명예의 전당 · 합격 실적",
+    subtitle: "민락프라임과 함께한 학생들이 2019학년도부터 2025학년도까지 만들어 온 합격 실적입니다. 대학과 학과만 간추린 명단과 실제 합격증 39장을 함께 모았습니다.",
+    // 합격 실적 상단의 2열 포인트 카드 (어거스틴 님 핵심 문구)
+    phrases: [
+      { tag: "내신", title: "자료와 성의만 있으면 고득점 가능", body: "내신은 자료와 성의만 있으면 고득점이 가능합니다." },
+      { tag: "수능", title: "수능 6개월이면 5등급 → 3등급 이상", body: "수능은 6개월만 해도 5등급에서 3등급 이상까지 가능합니다." },
+    ],
+    boardTitle: "년도별 합격 대학 · 학과",
+    boardNote: "최신순 · 2019~2025학년도 · 총 33건",
+    boardCountSuffix: "건",
+    board: [
+      {
+        year: 2025,
+        items: [
+          { university: "고려대학교", department: "보건과학대학 보건정책관리학부", admissionType: "2025학년도 수시모집" },
+          { university: "숙명여자대학교", department: "테솔(TESL)전공", admissionType: "2025학년도 수시모집 숙명인재(면접형)전형" },
+          { university: "성신여자대학교", department: "공과대학 AI융합학부", admissionType: "2025학년도 수시모집 지역균형전형" },
+          { university: "동국대학교", department: "첨단융합대학 컴퓨터AI학부", admissionType: "2025학년도 수시모집 학생부종합(Do Dream-소프트웨어)" },
+          { university: "세종대학교", department: "지능정보융합학과", admissionType: "2025학년도 수시모집 지역균형전형" },
+          { university: "세종대학교", department: "자유전공학부", admissionType: "2025학년도 수시모집 지역균형전형" },
+          { university: "광운대학교", department: "소프트웨어학부", admissionType: "2025학년도 수시모집 학생부종합(광운참빛인재전형Ⅱ-서류형)" },
+          { university: "국민대학교", department: "경영대학 AI빅데이터융합경영학과[자연]", admissionType: "2025학년도 교과성적우수자전형" },
+          { university: "서강대학교", department: "인문학부", admissionType: "2025학년도 수시모집" },
+          { university: "중앙대학교", department: "사회과학대학 공공인재학부", admissionType: "2025학년도 수시모집" }
+        ],
+      },
+      {
+        year: 2024,
+        items: [
+          { university: "한양대학교", department: "관광학부", admissionType: "2024학년도 수시 학생부교과(지역균형발전)전형" },
+          { university: "고려대학교", department: "문과대학 사회학과", admissionType: "2024학년도 수시 학교추천전형" },
+          { university: "고려대학교", department: "스마트보안학부", admissionType: "2024학년도 일반전형" },
+          { university: "국민대학교", department: "창의공과대학 신소재공학부 전자화학재료전공", admissionType: "2024학년도 학교생활우수자전형" }
+        ],
+      },
+      {
+        year: 2023,
+        items: [
+          { university: "한국외대", department: "터키·아제르바이잔어과", admissionType: "2023학년도 수시 학교장추천전형" },
+          { university: "서강대학교", department: "중국문화학과", admissionType: "2023학년도 수시 학생부교과(고교장추천)" },
+          { university: "중앙대학교", department: "인문대학 유럽문화학부 독일어문학", admissionType: "2023학년도 논술전형" }
+        ],
+      },
+      {
+        year: 2022,
+        items: [
+          { university: "서강대학교", department: "전자공학", admissionType: "2022학년도 수시 학생부교과(고교장추천)" },
+          { university: "성균관대학교", department: "전자전기공학부", admissionType: "2022학년도 수시모집" },
+          { university: "고려대학교", department: "전기전자공학부", admissionType: "2022학년도 수시 학교추천전형" },
+          { university: "연세대학교", department: "기계공학부", admissionType: "2022학년도 수시 학생부교과전형(추천형)" },
+          { university: "포항공과대학교(POSTECH)", department: "학사과정(모집단위 미기재)", admissionType: "2022학년도 수시모집" },
+          { university: "한양대학교", department: "기계공학부", admissionType: "2022학년도 수시 학생부교과(지역균형발전)전형" },
+          { university: "동국대학교", department: "사회복지학과", admissionType: "2022학년도 수시모집" }
+        ],
+      },
+      {
+        year: 2021,
+        items: [
+          { university: "한양대학교", department: "정치외교학과", admissionType: "2021학년도 수시 학생부교과전형" },
+          { university: "성균관대학교", department: "사회과학계열", admissionType: "2021학년도 수시모집" },
+          { university: "경희대학교", department: "정치외교학과", admissionType: "2021학년도 수시모집 학생부종합(고교연계전형)" },
+          { university: "한국항공대학교", department: "항공운항학과", admissionType: "2021학년도 수시모집" },
+          { university: "한서대학교", department: "항공운항학과", admissionType: "2021학년도 신입생 모집전형" }
+        ],
+      },
+      {
+        year: 2020,
+        items: [
+          { university: "고려대학교", department: "자유전공학부", admissionType: "2020학년도 수시 학교추천전형" },
+          { university: "한양대학교", department: "정책학과", admissionType: "2020학년도 학생부종합(일반)전형" },
+          { university: "강원대학교", department: "의생명융합학부", admissionType: "2020학년도 수시모집 미래인재" }
+        ],
+      },
+      {
+        year: 2019,
+        items: [
+          { university: "포항공과대학교(POSTECH)", department: "단일계열·학사과정", admissionType: "2019학년도 수시모집" }
+        ],
+      }
+    ],
+    galleryTitle: "합격증 갤러리",
+    gallerySubtitle: "실제 합격 통지서와 축하 카드 39장입니다. 년도와 유형을 골라 보시고, 사진을 누르면 크게 보실 수 있습니다.",
+    note: "개인정보 보호를 위해 학생 성명·생년월일·수험번호는 가림 처리했습니다.",
+    filterAllLabel: "전체",
+    typeAllLabel: "전체",
+    typeLabels: { notice: "합격통지서", card: "축하카드" },
+    emptyText: "선택하신 조건의 합격증이 없습니다.",
+    items: [
+      { id: 1, src: "images/results/01_postech_2019.jpg", year: 2019, university: "포항공과대학교(POSTECH)", department: "단일계열·학사과정", admissionType: "2019학년도 수시모집", type: "notice", w: 720, h: 960 },
+      { id: 2, src: "images/results/02_korea-univ_2020.jpg", year: 2020, university: "고려대학교", department: "자유전공학부", admissionType: "2020학년도 수시 학교추천전형", type: "notice", w: 384, h: 600 },
+      { id: 3, src: "images/results/03_hanyang-univ_2020.jpg", year: 2020, university: "한양대학교", department: "정책학과", admissionType: "2020학년도 학생부종합(일반)전형", type: "notice", w: 445, h: 632 },
+      { id: 4, src: "images/results/04_kangwon-univ_2020.jpg", year: 2020, university: "강원대학교", department: "의생명융합학부", admissionType: "2020학년도 수시모집 미래인재", type: "notice", w: 720, h: 960 },
+      { id: 5, src: "images/results/05_hanyang-univ_2021.jpg", year: 2021, university: "한양대학교", department: "정치외교학과", admissionType: "2021학년도 수시 학생부교과전형", type: "notice", w: 540, h: 960 },
+      { id: 6, src: "images/results/06_sungkyunkwan-univ_2021.jpg", year: 2021, university: "성균관대학교", department: "사회과학계열", admissionType: "2021학년도 수시모집", type: "notice", w: 729, h: 1024 },
+      { id: 7, src: "images/results/07_kyunghee-univ_2021.jpg", year: 2021, university: "경희대학교", department: "정치외교학과", admissionType: "2021학년도 수시모집 학생부종합(고교연계전형)", type: "notice", w: 772, h: 1023 },
+      { id: 8, src: "images/results/08_korea-aerospace-univ_2021.jpg", year: 2021, university: "한국항공대학교", department: "항공운항학과", admissionType: "2021학년도 수시모집", type: "notice", w: 678, h: 960 },
+      { id: 9, src: "images/results/09_hanseo-univ_2021.jpg", year: 2021, university: "한서대학교", department: "항공운항학과", admissionType: "2021학년도 신입생 모집전형", type: "notice", w: 675, h: 960 },
+      { id: 10, src: "images/results/10_sogang-univ_2022.jpg", year: 2022, university: "서강대학교", department: "전자공학", admissionType: "2022학년도 수시 학생부교과(고교장추천)", type: "notice", w: 793, h: 1136 },
+      { id: 11, src: "images/results/11_sungkyunkwan-univ_2022.jpg", year: 2022, university: "성균관대학교", department: "전자전기공학부", admissionType: "2022학년도 수시모집", type: "notice", w: 934, h: 1321 },
+      { id: 12, src: "images/results/12_korea-univ_2022.jpg", year: 2022, university: "고려대학교", department: "전기전자공학부", admissionType: "2022학년도 수시 학교추천전형", type: "notice", w: 854, h: 1232 },
+      { id: 13, src: "images/results/13_yonsei-univ_2022.jpg", year: 2022, university: "연세대학교", department: "기계공학부", admissionType: "2022학년도 수시 학생부교과전형(추천형)", type: "notice", w: 941, h: 1440 },
+      { id: 14, src: "images/results/14_postech_2022.jpg", year: 2022, university: "포항공과대학교(POSTECH)", department: "학사과정(모집단위 미기재)", admissionType: "2022학년도 수시모집", type: "notice", w: 878, h: 1440 },
+      { id: 15, src: "images/results/15_hanyang-univ_2022.jpg", year: 2022, university: "한양대학교", department: "기계공학부", admissionType: "2022학년도 수시 학생부교과(지역균형발전)전형", type: "notice", w: 701, h: 1440 },
+      { id: 16, src: "images/results/16_dongguk-univ_2022.jpg", year: 2022, university: "동국대학교", department: "사회복지학과", admissionType: "2022학년도 수시모집", type: "notice", w: 723, h: 1024 },
+      { id: 17, src: "images/results/17_hufs_2023.jpg", year: 2023, university: "한국외대", department: "터키·아제르바이잔어과", admissionType: "2023학년도 수시 학교장추천전형", type: "notice", w: 913, h: 1321 },
+      { id: 18, src: "images/results/18_sogang-univ_2023.jpg", year: 2023, university: "서강대학교", department: "중국문화학과", admissionType: "2023학년도 수시 학생부교과(고교장추천)", type: "notice", w: 818, h: 1214 },
+      { id: 19, src: "images/results/19_chung-ang-univ_2023.jpg", year: 2023, university: "중앙대학교", department: "인문대학 유럽문화학부 독일어문학", admissionType: "2023학년도 논술전형", type: "notice", w: 1000, h: 1249 },
+      { id: 20, src: "images/results/20_hanyang-univ_2024.jpg", year: 2024, university: "한양대학교", department: "관광학부", admissionType: "2024학년도 수시 학생부교과(지역균형발전)전형", type: "notice", w: 1000, h: 1369 },
+      { id: 21, src: "images/results/21_korea-univ_2024_sociology.jpg", year: 2024, university: "고려대학교", department: "문과대학 사회학과", admissionType: "2024학년도 수시 학교추천전형", type: "notice", w: 1000, h: 1333 },
+      { id: 22, src: "images/results/22_korea-univ_2024_smart-security.jpg", year: 2024, university: "고려대학교", department: "스마트보안학부", admissionType: "2024학년도 일반전형", type: "notice", w: 791, h: 1024 },
+      { id: 23, src: "images/results/23_kookmin-univ_2024.jpg", year: 2024, university: "국민대학교", department: "창의공과대학 신소재공학부 전자화학재료전공", admissionType: "2024학년도 학교생활우수자전형", type: "notice", w: 740, h: 1029 },
+      { id: 24, src: "images/results/24_korea-univ_2025_health-policy_notice.jpg", year: 2025, university: "고려대학교", department: "보건과학대학 보건정책관리학부", admissionType: "2025학년도 수시모집", type: "notice", w: 1000, h: 1000 },
+      { id: 25, src: "images/results/25_korea-univ_2025_health-policy_card.jpg", year: 2025, university: "고려대학교", department: "보건과학대학 보건정책관리학부", admissionType: "2025학년도 수시모집", type: "card", w: 1000, h: 1000 },
+      { id: 26, src: "images/results/26_sookmyung-univ_2025_notice.jpg", year: 2025, university: "숙명여자대학교", department: "테솔(TESL)전공", admissionType: "2025학년도 수시모집 숙명인재(면접형)전형", type: "notice", w: 1000, h: 1000 },
+      { id: 27, src: "images/results/27_sookmyung-univ_2025_card.jpg", year: 2025, university: "숙명여자대학교", department: "테솔(TESL)전공", admissionType: "2025학년도 수시모집", type: "card", w: 1000, h: 1000 },
+      { id: 28, src: "images/results/28_sungshin-univ_2025_notice.jpg", year: 2025, university: "성신여자대학교", department: "공과대학 AI융합학부", admissionType: "2025학년도 수시모집 지역균형전형", type: "notice", w: 1000, h: 1000, note: "통지서 원본 모집단위 공란 · 축하카드 기준 학과명" },
+      { id: 29, src: "images/results/29_sungshin-univ_2025_card.jpg", year: 2025, university: "성신여자대학교", department: "공과대학 AI융합학부", admissionType: "2025학년도 수시모집", type: "card", w: 1000, h: 1000 },
+      { id: 30, src: "images/results/30_dongguk-univ_2025_notice.jpg", year: 2025, university: "동국대학교", department: "첨단융합대학 컴퓨터AI학부", admissionType: "2025학년도 수시모집 학생부종합(Do Dream-소프트웨어)", type: "notice", w: 1000, h: 1415 },
+      { id: 31, src: "images/results/31_dongguk-univ_2025_card.jpg", year: 2025, university: "동국대학교", department: "첨단융합대학 컴퓨터AI학부", admissionType: "2025학년도 수시모집", type: "card", w: 1000, h: 1000 },
+      { id: 32, src: "images/results/32_sejong-univ_2025_intelligence_notice.jpg", year: 2025, university: "세종대학교", department: "지능정보융합학과", admissionType: "2025학년도 수시모집 지역균형전형", type: "notice", w: 1000, h: 1417, note: "통지서 원본 모집단위 공란 · 축하카드 기준 학과명" },
+      { id: 33, src: "images/results/33_sejong-univ_2025_intelligence_card.jpg", year: 2025, university: "세종대학교", department: "지능정보융합학과", admissionType: "2025학년도 수시모집", type: "card", w: 1000, h: 1000 },
+      { id: 34, src: "images/results/34_sejong-univ_2025_free-major_notice.jpg", year: 2025, university: "세종대학교", department: "자유전공학부", admissionType: "2025학년도 수시모집 지역균형전형", type: "notice", w: 1000, h: 1415 },
+      { id: 35, src: "images/results/35_kwangwoon-univ_2025_notice.jpg", year: 2025, university: "광운대학교", department: "소프트웨어학부", admissionType: "2025학년도 수시모집 학생부종합(광운참빛인재전형Ⅱ-서류형)", type: "notice", w: 1000, h: 1415 },
+      { id: 36, src: "images/results/36_kwangwoon-univ_2025_card.jpg", year: 2025, university: "광운대학교", department: "소프트웨어학부", admissionType: "2025학년도 수시모집", type: "card", w: 1000, h: 1000 },
+      { id: 37, src: "images/results/37_kookmin-univ_2025_notice.jpg", year: 2025, university: "국민대학교", department: "경영대학 AI빅데이터융합경영학과[자연]", admissionType: "2025학년도 교과성적우수자전형", type: "notice", w: 978, h: 1376 },
+      { id: 38, src: "images/results/38_sogang-univ_2025_notice.jpg", year: 2025, university: "서강대학교", department: "인문학부", admissionType: "2025학년도 수시모집", type: "notice", w: 1000, h: 1419 },
+      { id: 39, src: "images/results/39_chung-ang-univ_2025_notice.jpg", year: 2025, university: "중앙대학교", department: "사회과학대학 공공인재학부", admissionType: "2025학년도 수시모집", type: "notice", w: 1000, h: 1424 }
+    ],
   },
 
   /* ─────────────────────────────────────────────────────────────

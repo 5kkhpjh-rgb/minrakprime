@@ -10,7 +10,17 @@
   <meta property="og:title" content="민락프라임 수능·내신 영어전문학원">
   <meta property="og:description" content="의정부 민락동 수능·내신 영어전문학원. 무료 레벨테스트 + 학습진단 · 전화 031-876-8858">
   <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://5kkhpjh-rgb.github.io/minrakprime/">
+  <meta property="og:image" content="https://5kkhpjh-rgb.github.io/minrakprime/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="민락프라임 031-876-8858 공식 로고">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="민락프라임 수능·내신 영어전문학원">
+  <meta name="twitter:description" content="의정부 민락동 수능·내신 영어전문학원 · 합격 실적 · 무료 레벨테스트">
+  <meta name="twitter:image" content="https://5kkhpjh-rgb.github.io/minrakprime/images/og-image.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="images/logo-square.png">
   <!-- 한글 웹폰트 Pretendard (인터넷이 없으면 시스템 글꼴로 자동 대체됩니다) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -27,11 +37,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="민락프라임 홈페이지 맨 위로">
-        <span class="brand-mark" aria-hidden="true"><span>MP</span></span>
-        <span class="brand-text">
-          <span class="brand-name" id="brandName">민락프라임</span>
-          <span class="brand-sub" id="brandSub">수능·내신 영어전문학원</span>
-        </span>
+        <img class="brand-logo" src="images/logo-header.png" alt="민락프라임" width="2090" height="560">
       </a>
 
       <nav class="site-nav" aria-label="주요 메뉴">
@@ -84,6 +90,56 @@
             <p class="hero-card-foot" id="heroCardFoot"></p>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- ───────────── 명예의 전당 · 합격 실적 ───────────── -->
+    <section class="section results" id="results" aria-labelledby="resultsTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" id="resultsEyebrow"></p>
+          <h2 class="section-title" id="resultsTitle"></h2>
+          <p class="section-sub" id="resultsSub"></p>
+        </header>
+
+        <!-- 내신·수능 핵심 문구 (2열 포인트 카드) -->
+        <div class="results-phrases" id="resultsPhrases"></div>
+
+        <!-- ① 년도별 합격 대학 · 학과 명단 보드 -->
+        <div class="results-board-wrap">
+          <header class="results-subhead">
+            <h3 class="results-subtitle" id="resultsBoardTitle"></h3>
+            <p class="results-subnote" id="resultsBoardNote"></p>
+          </header>
+          <div class="results-board" id="resultsBoard"></div>
+        </div>
+
+        <!-- ② 가림 처리된 합격증 갤러리 (39장) -->
+        <div class="results-gallery" id="resultsGallery">
+          <header class="results-subhead">
+            <h3 class="results-subtitle" id="resultsGalleryTitle"></h3>
+            <p class="results-subnote" id="resultsGallerySub"></p>
+          </header>
+
+          <div class="results-filters">
+            <div class="results-filter-row">
+              <span class="results-filter-label">년도</span>
+              <div class="results-filter-tabs" id="resultYearFilters" role="tablist" aria-label="년도 선택"></div>
+            </div>
+            <div class="results-filter-row">
+              <span class="results-filter-label">유형</span>
+              <div class="results-filter-tabs results-type-tabs" id="resultTypeFilters" role="tablist" aria-label="유형 선택"></div>
+            </div>
+          </div>
+
+          <div class="results-meta">
+            <p class="results-count" id="resultsCount"></p>
+            <p class="results-privacy" id="resultsNote"></p>
+          </div>
+
+          <div class="results-grid" id="resultsGrid"></div>
+          <p class="results-empty" id="resultsEmpty" hidden></p>
+        </div>
       </div>
     </section>
 
@@ -199,11 +255,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark brand-mark-footer" aria-hidden="true"><span>MP</span></span>
-        <div>
-          <p class="footer-name" id="footerName"></p>
-          <p class="footer-note" id="footerNote"></p>
-        </div>
+        <img class="footer-logo" src="images/logo-transparent.png" alt="민락프라임 031-876-8858" width="1200" height="420" loading="lazy">
+        <p class="footer-note" id="footerNote"></p>
       </div>
       <div class="footer-contact">
         <p id="footerAddress"></p>
@@ -247,6 +300,20 @@
         <img class="lightbox-img" id="lightboxImg" src="" alt="">
         <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
       </figure>
+    </div>
+  </dialog>
+
+  <!-- 합격증 확대 라이트박스 (이전/다음 · ESC 닫기) -->
+  <dialog class="lightbox result-lightbox" id="resultLightbox" aria-labelledby="resultLightboxCaption">
+    <div class="result-lightbox-inner">
+      <button class="result-lb-close" id="resultLightboxClose" type="button" aria-label="닫기"></button>
+      <button class="result-lb-nav result-lb-prev" id="resultLightboxPrev" type="button" aria-label="이전 합격증"></button>
+      <figure class="result-lb-figure">
+        <img class="result-lb-img" id="resultLightboxImg" src="" alt="">
+        <figcaption class="result-lb-caption" id="resultLightboxCaption"></figcaption>
+        <p class="result-lb-counter" id="resultLightboxCounter"></p>
+      </figure>
+      <button class="result-lb-nav result-lb-next" id="resultLightboxNext" type="button" aria-label="다음 합격증"></button>
     </div>
   </dialog>
 
