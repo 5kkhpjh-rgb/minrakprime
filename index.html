@@ -123,6 +123,21 @@
       </div>
     </section>
 
+    <!-- ───────────── 자료실 (초등부·중등부·고등부 · 학년별) ───────────── -->
+    <section class="section study" id="study" aria-labelledby="studyTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" id="studyEyebrow"></p>
+          <h2 class="section-title" id="studyTitle"></h2>
+          <p class="section-sub" id="studySub"></p>
+        </header>
+        <div class="study-filters" id="studyFilters" role="tablist" aria-label="학부 선택"></div>
+        <div class="study-subfilters" id="studySubfilters" role="tablist" aria-label="학년 선택" hidden></div>
+        <div class="study-grid" id="studyGrid"></div>
+        <div class="study-cta" id="studyCta"></div>
+      </div>
+    </section>
+
     <!-- ───────────── 안내자료 · 공식 채널 ───────────── -->
     <section class="section channels" id="channels" aria-labelledby="channelsTitle">
       <div class="container">
@@ -209,6 +224,20 @@
 
   <!-- 토스트 알림 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 입시자료 · 자료실 읽기 모달 -->
+  <dialog class="read-modal" id="readModal" aria-labelledby="readModalTitle">
+    <article class="read-modal-panel">
+      <header class="read-modal-head">
+        <div class="read-modal-meta" id="readModalMeta"></div>
+        <h2 class="read-modal-title" id="readModalTitle"></h2>
+        <p class="read-modal-summary" id="readModalSummary"></p>
+        <button class="read-modal-close" id="readModalClose" type="button" aria-label="닫기"></button>
+      </header>
+      <div class="read-modal-body" id="readModalBody"></div>
+      <footer class="read-modal-foot" id="readModalFoot"></footer>
+    </article>
+  </dialog>
 
   <!-- 전단지 확대 라이트박스 -->
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxCaption">

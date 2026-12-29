@@ -84,13 +84,20 @@
     headerCall.innerHTML = icon("phone") + "<span>" + esc((D.nav && D.nav.callLabel) || "전화상담") + " " + esc(phone) + "</span>";
   }
 
-  /* 상단·모바일 메뉴 */
+  /* 상단·모바일 메뉴
+     · filter 가 있는 메뉴(예: 초등부)는 누르면 자료실의 해당 학부 탭을 자동으로 켭니다. */
   var navLinks = (D.nav && D.nav.links) || [];
   var navHtml = navLinks.map(function (l) {
-    return '<li><a class="nav-link" href="' + esc(l.href) + '">' + esc(l.label) + "</a></li>";
+    return '<li><a class="nav-link" href="' + esc(l.href) + '"' + (l.filter ? ' data-nav-filter="' + esc(l.filter) + '"' : "") + ">" + esc(l.label) + "</a></li>";
   }).join("");
   if ($("navList")) $("navList").innerHTML = navHtml;
-  if ($("mobileNavList")) $("mobileNavList").innerHTML = navHtml;
+  if ($("mobileNavList")) {
+    var navExtra = (D.nav && Array.isArray(D.nav.mobileExtraLinks)) ? D.nav.mobileExtraLinks : [];
+    var extraHtml = navExtra.map(function (l) {
+      return '<li class="mobile-nav-extra"><a class="nav-link" href="' + esc(l.href) + '">' + esc(l.label) + "</a></li>";
+    }).join("");
+    $("mobileNavList").innerHTML = navHtml + extraHtml;
+  }
 
   var mobileMenuCall = $("mobileMenuCall");
   if (mobileMenuCall) {
@@ -198,7 +205,15 @@
     }).join("");
   }
 
-  /* ───────────── 5. 공지사항 ───────────── */
+  /* ───────────── 5. 입시자료 (카드 클릭 → 읽기 모달) ───────────── */
+  var readables = {}; // id -> { kind: "admission" | "study", item: {...} }
+
+  function registerReadables(kind, items) {
+    (items || []).forEach(function (it) {
+      if (it && it.id) readables[it.id] = { kind: kind, item: it };
+    });
+  }
+
   var notices = D.notices || {};
   setText("noticesEyebrow", notices.eyebrow);
   setText("noticesTitle", notices.title);
@@ -207,30 +222,154 @@
   if (noticeList) {
     var noticeItems = Array.isArray(notices.items) ? notices.items : [];
     if (!noticeItems.length) {
-      noticeList.innerHTML = '<p class="notice-empty">' + esc(notices.emptyText || "등록된 공지가 없습니다.") + "</p>";
+      noticeList.innerHTML = '<p class="notice-empty">' + esc(notices.emptyText || "등록된 입시자료가 아직 없습니다.") + "</p>";
     } else {
+      registerReadables("admission", noticeItems);
       noticeList.innerHTML = noticeItems.map(function (n) {
-        var action = "";
-        if (n.link) {
-          if (n.link.flyerId) {
-            action = '<button class="notice-link" type="button" data-flyer="' + esc(n.link.flyerId) + '">' + esc(n.link.label) + icon("arrow") + "</button>";
-          } else if (n.link.url) {
-            action = '<a class="notice-link" href="' + esc(n.link.url) + '"' + linkAttrs(n.link.url) + ">" + esc(n.link.label) + icon("arrow") + "</a>";
-          }
-        }
         return '<article class="notice-item">' +
-          '<div class="notice-meta">' +
-            '<span class="notice-category">' + esc(n.category || "공지") + "</span>" +
-            '<time class="notice-date">' + esc(n.date || "") + "</time>" +
-          "</div>" +
-          '<div class="notice-main">' +
-            '<h3 class="notice-title">' + esc(n.title) + "</h3>" +
-            '<p class="notice-body">' + esc(n.body) + "</p>" +
-            (action ? '<div class="notice-action">' + action + "</div>" : "") +
-          "</div>" +
+          '<button class="notice-btn" type="button" data-read="' + esc(n.id) + '" aria-haspopup="dialog">' +
+            '<span class="notice-meta">' +
+              '<span class="notice-category">' + esc(n.category || "공지") + "</span>" +
+              '<span class="notice-date">' + esc(n.date || "") + "</span>" +
+            "</span>" +
+            '<span class="notice-main">' +
+              '<span class="notice-title">' + esc(n.title) + "</span>" +
+              '<span class="notice-body">' + esc(n.summary || "") + "</span>" +
+              '<span class="notice-more">' + esc(notices.readLabel || "전체 내용 보기") + icon("arrow") + "</span>" +
+            "</span>" +
+          "</button>" +
           "</article>";
       }).join("");
     }
+  }
+
+  /* ───────────── 5-2. 자료실 (학부·학년 필터 + 카드 클릭 → 읽기 모달) ───────────── */
+  var study = D.study || {};
+  setText("studyEyebrow", study.eyebrow);
+  setText("studyTitle", study.title);
+  setText("studySub", study.subtitle);
+
+  var studyFilters = $("studyFilters");
+  var studySubfilters = $("studySubfilters");
+  var studyGrid = $("studyGrid");
+  var studyCta = $("studyCta");
+  var studyItems = Array.isArray(study.items) ? study.items : [];
+  var studyGroups = study.groups || {};
+  var studyGrades = study.grades || {};
+  var studyState = { group: "all", grade: "all" };
+  registerReadables("study", studyItems);
+
+  function studyGroupOrder() {
+    return (Array.isArray(study.filterOrder) && study.filterOrder.length) ? study.filterOrder : Object.keys(studyGroups);
+  }
+
+  function studyCount(filterFn) {
+    return studyItems.filter(filterFn).length;
+  }
+
+  function renderStudyTabs() {
+    if (studyFilters) {
+      var order = studyGroupOrder();
+      var tabs = [{ id: "all", label: study.filterAllLabel || "전체", theme: "" }].concat(order.map(function (gid) {
+        var g = studyGroups[gid] || {};
+        return { id: gid, label: g.label || gid, theme: g.theme || "" };
+      }));
+      studyFilters.innerHTML = tabs.map(function (t) {
+        var active = studyState.group === t.id;
+        var count = t.id === "all" ? studyItems.length : studyCount(function (it) { return it.group === t.id; });
+        return '<button class="study-tab' + (t.theme ? " study-tab--" + t.theme : "") + (active ? " is-active" : "") + '" type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" data-study-group="' + esc(t.id) + '">' +
+          (t.theme ? '<span class="study-tab-dot" aria-hidden="true"></span>' : "") +
+          "<span>" + esc(t.label) + "</span>" +
+          '<span class="study-tab-count">' + count + "</span>" +
+          "</button>";
+      }).join("");
+    }
+    renderStudySubTabs();
+  }
+
+  function renderStudySubTabs() {
+    if (!studySubfilters) return;
+    var gid = studyState.group;
+    var grades = (gid !== "all" && study.gradeOrder && Array.isArray(study.gradeOrder[gid])) ? study.gradeOrder[gid] : [];
+    if (!grades.length) {
+      studySubfilters.hidden = true;
+      studySubfilters.innerHTML = "";
+      return;
+    }
+    studySubfilters.hidden = false;
+    var html = '<button class="study-subtab' + (studyState.grade === "all" ? " is-active" : "") + '" type="button" role="tab" aria-selected="' + (studyState.grade === "all" ? "true" : "false") + '" data-study-grade="all">' + esc(study.subAllLabel || "전체") + "</button>";
+    html += grades.map(function (g) {
+      var label = studyGrades[g] || g;
+      var active = studyState.grade === g;
+      var count = studyCount(function (it) { return it.group === gid && it.grade === g; });
+      return '<button class="study-subtab' + (active ? " is-active" : "") + '" type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" data-study-grade="' + esc(g) + '">' + esc(label) + '<span class="study-subtab-count">' + count + "</span></button>";
+    }).join("");
+    studySubfilters.innerHTML = html;
+  }
+
+  function renderStudyGrid() {
+    if (!studyGrid) return;
+    var list = studyItems.filter(function (it) {
+      if (studyState.group !== "all" && it.group !== studyState.group) return false;
+      if (studyState.grade !== "all" && it.grade !== studyState.grade) return false;
+      return true;
+    });
+    if (!list.length) {
+      studyGrid.innerHTML = '<p class="notice-empty study-empty">' + esc(study.emptyText || "해당 학년의 자료가 준비 중입니다.") + "</p>";
+      return;
+    }
+    studyGrid.innerHTML = list.map(function (it) {
+      var g = studyGroups[it.group] || {};
+      var theme = g.theme || "blue";
+      var gradeLabel = studyGrades[it.grade] || it.grade || "";
+      return '<article class="study-card">' +
+        '<button class="study-card-btn" type="button" data-read="' + esc(it.id) + '" aria-haspopup="dialog">' +
+          '<span class="study-card-badges">' +
+            '<span class="badge badge--' + esc(theme) + '">' + esc(g.label || "") + "</span>" +
+            (gradeLabel ? '<span class="badge badge--grade badge--' + esc(theme) + '">' + esc(gradeLabel) + "</span>" : "") +
+          "</span>" +
+          (it.tag ? '<span class="study-card-tag">' + esc(it.tag) + "</span>" : "") +
+          '<span class="study-card-title">' + esc(it.title) + "</span>" +
+          '<span class="study-card-summary">' + esc(it.summary || "") + "</span>" +
+          '<span class="study-card-more">' + esc(study.readLabel || "전체 내용 보기") + icon("arrow") + "</span>" +
+        "</button>" +
+        "</article>";
+    }).join("");
+  }
+
+  function applyStudyFilter(groupId) {
+    if (groupId === "all" || studyGroups[groupId]) {
+      studyState.group = groupId;
+      studyState.grade = "all";
+      renderStudyTabs();
+      renderStudyGrid();
+    }
+  }
+
+  renderStudyTabs();
+  renderStudyGrid();
+
+  if (studyFilters) {
+    studyFilters.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-study-group]");
+      if (!btn) return;
+      applyStudyFilter(btn.getAttribute("data-study-group"));
+    });
+  }
+  if (studySubfilters) {
+    studySubfilters.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-study-grade]");
+      if (!btn) return;
+      studyState.grade = btn.getAttribute("data-study-grade");
+      renderStudySubTabs();
+      renderStudyGrid();
+    });
+  }
+
+  if (studyCta && study.cafeCta && study.cafeCta.url) {
+    var cafeCta = study.cafeCta;
+    studyCta.innerHTML = '<p class="study-cta-text">' + esc(cafeCta.text || "") + "</p>" +
+      '<a class="btn btn-gold btn-md" href="' + esc(cafeCta.url) + '"' + linkAttrs(cafeCta.url) + ">" + icon("cafe") + "<span>" + esc(cafeCta.label || "공식 카페 바로가기") + "</span>" + icon("arrow") + "</a>";
   }
 
   /* ───────────── 6. 안내자료 · 공식 채널 ───────────── */
@@ -484,5 +623,118 @@
     if (!trigger) return;
     e.preventDefault();
     openLightbox(trigger.getAttribute("data-flyer"));
+  });
+
+  /* ───────────── 14. 읽기 모달 (입시자료 · 자료실) ───────────── */
+  var readModal = $("readModal");
+  var readModalMeta = $("readModalMeta");
+  var readModalTitle = $("readModalTitle");
+  var readModalSummary = $("readModalSummary");
+  var readModalBody = $("readModalBody");
+  var readModalFoot = $("readModalFoot");
+  var readModalClose = $("readModalClose");
+
+  if (readModalClose) {
+    readModalClose.innerHTML = icon("close");
+    readModalClose.setAttribute("aria-label", ui.modalClose || "자료 닫기");
+  }
+
+  function renderReadBlock(b) {
+    if (!b || !b.t) return "";
+    if (b.t === "h") return '<h3 class="rm-h">' + esc(b.text) + "</h3>";
+    if (b.t === "p") return '<p class="rm-p">' + esc(b.text) + "</p>";
+    if (b.t === "list") {
+      return '<ul class="rm-list">' + (b.items || []).map(function (x) {
+        return "<li>" + esc(x) + "</li>";
+      }).join("") + "</ul>";
+    }
+    if (b.t === "check") {
+      return '<ul class="rm-check">' + (b.items || []).map(function (x) {
+        return "<li>" + icon("checkSm") + "<span>" + esc(x) + "</span></li>";
+      }).join("") + "</ul>";
+    }
+    if (b.t === "note") return '<p class="rm-note">' + esc(b.text) + "</p>";
+    if (b.t === "table") {
+      var head = (b.head || []).map(function (h) {
+        return '<th scope="col">' + esc(h) + "</th>";
+      }).join("");
+      var rows = (b.rows || []).map(function (r) {
+        return "<tr>" + (r || []).map(function (c) {
+          return "<td>" + esc(c) + "</td>";
+        }).join("") + "</tr>";
+      }).join("");
+      return '<div class="rm-table-wrap"><table class="rm-table">' +
+        (head ? "<thead><tr>" + head + "</tr></thead>" : "") +
+        "<tbody>" + rows + "</tbody></table></div>";
+    }
+    return "";
+  }
+
+  function openReadModal(id) {
+    var entry = readables[id];
+    if (!entry || !readModal) return;
+    var it = entry.item;
+    var metaHtml = "";
+    if (entry.kind === "study") {
+      var g = studyGroups[it.group] || {};
+      var theme = g.theme || "blue";
+      metaHtml += '<span class="badge badge--' + esc(theme) + '">' + esc(g.label || "") + "</span>";
+      if (it.grade) metaHtml += '<span class="badge badge--grade badge--' + esc(theme) + '">' + esc(studyGrades[it.grade] || it.grade) + "</span>";
+      if (it.tag) metaHtml += '<span class="read-modal-tag">' + esc(it.tag) + "</span>";
+    } else {
+      if (it.category) metaHtml += '<span class="read-modal-cat">' + esc(it.category) + "</span>";
+      if (it.date) metaHtml += '<span class="read-modal-date">' + esc(it.date) + "</span>";
+    }
+    readModalMeta.innerHTML = metaHtml;
+    readModalTitle.textContent = it.title || "";
+    readModalSummary.textContent = it.summary || "";
+    readModalSummary.hidden = !it.summary;
+    var bodyHtml = (it.content || []).map(renderReadBlock).join("");
+    readModalBody.innerHTML = bodyHtml || ('<p class="rm-p">' + esc(ui.modalError || "자료 내용을 불러오지 못했습니다.") + "</p>");
+    var footHtml = "";
+    if (it.link && it.link.url) {
+      footHtml += '<a class="btn btn-gold btn-sm" href="' + esc(it.link.url) + '"' + linkAttrs(it.link.url) + ">" + icon("arrow") + "<span>" + esc(it.link.label) + "</span></a>";
+    }
+    footHtml += '<button class="btn btn-outline-ink btn-sm" type="button" data-modal-close>' + esc(ui.modalCloseLabel || "닫기") + "</button>";
+    readModalFoot.innerHTML = footHtml;
+    if (typeof readModal.showModal === "function") {
+      if (!readModal.open) readModal.showModal();
+    } else {
+      readModal.setAttribute("open", "");
+    }
+    document.documentElement.classList.add("is-modal-open");
+    readModalBody.scrollTop = 0;
+  }
+
+  function closeReadModal() {
+    if (!readModal) return;
+    if (typeof readModal.close === "function" && readModal.open) readModal.close();
+    else readModal.removeAttribute("open");
+    document.documentElement.classList.remove("is-modal-open");
+  }
+
+  if (readModal) {
+    readModal.addEventListener("close", function () {
+      document.documentElement.classList.remove("is-modal-open");
+    });
+    readModal.addEventListener("click", function (e) {
+      if (e.target === readModal) closeReadModal();
+      if (e.target.closest("[data-modal-close]")) closeReadModal();
+    });
+  }
+  if (readModalClose) readModalClose.addEventListener("click", closeReadModal);
+
+  // 카드 클릭 → 읽기 모달 / 상단 메뉴의 필터 지정 링크(초등부 등) 처리
+  document.addEventListener("click", function (e) {
+    var navFilterLink = e.target.closest("[data-nav-filter]");
+    if (navFilterLink) {
+      applyStudyFilter(navFilterLink.getAttribute("data-nav-filter"));
+      // 기본 앵커 이동(#study 등)은 그대로 진행됩니다.
+    }
+    var readTrigger = e.target.closest("[data-read]");
+    if (readTrigger) {
+      e.preventDefault();
+      openReadModal(readTrigger.getAttribute("data-read"));
+    }
   });
 })();
