@@ -1,0 +1,104 @@
+# 민락프라임 수능·내신 영어전문학원 — 홈페이지 사용 설명서
+
+이 폴더 하나가 학원 홈페이지 전체입니다. 서버나 프로그램 설치 없이 **파일만 그대로 올리면** 누구에게도 간섭받지 않는 학원 소유의 홈페이지가 됩니다.
+
+```
+minrakprime-website/
+├── index.html      ← 홈페이지 뼈대 (보통 고칠 일 없음)
+├── styles.css      ← 색·글자 크기·여백 디자인 (보통 고칠 일 없음)
+├── data.js         ← ★ 글·공지·전화번호·링크를 고치는 곳 (여기만 고치면 됩니다)
+├── app.js          ← 화면 동작 (보통 고칠 일 없음)
+├── favicon.svg     ← 브라우저 탭에 보이는 작은 아이콘
+├── images/
+│   ├── flyer-high.png     ← 고등부 전단지
+│   └── flyer-middle.png   ← 중등부 전단지
+└── preview/        ← 미리보기 스크린샷
+```
+
+---
+
+## 1. 문구·공지 고치는 법 (data.js 하나만!)
+
+`data.js`를 메모장(또는 VS Code 같은 무료 편집기)으로 열고, **따옴표 `" "` 안의 글자만** 바꾼 뒤 저장하세요.
+
+| 바꾸고 싶은 것 | data.js 에서 찾을 곳 |
+|---|---|
+| 전화번호 | `academy` → `phone` (한 곳만 고치면 상단·히어로·하단 바·푸터에 모두 반영) |
+| 주소 | `academy` → `address` (주소 복사 버튼에도 그대로 복사됨) |
+| 맨 위 큰 문구 | `hero` → `titleLine1`, `titleAccent`, `titleLine2`, `description` |
+| 핵심 특징 4장 | `features` → `items` |
+| 과정 안내(고등부·중등부) | `programs` → `items` |
+| 공지사항 | `notices` → `items` (맨 위에 쓴 것이 화면 맨 위에 나옵니다) |
+| 공식 채널 링크 5종 | `channels` → `items` → 각 `url` |
+| 상담 안내 문구 | `location` → `consultLines` |
+| 맨 아래 저작권 문구 | `footer` → `copyright` |
+
+### 새 공지 한 건 올리는 법
+
+`notices` → `items` 안에서 **맨 위에** 아래 한 덩어리를 복사해 넣고 글만 바꾸면 됩니다.
+
+```js
+{
+  date: "2026.12.30",
+  category: "공지",
+  title: "겨울방학 특강 안내",
+  body: "여기에 공지 내용을 적습니다.",
+  link: { label: "자세히 보기", url: "https://naver.me/GSDiaLyQ" },
+},
+```
+
+- `link` 줄은 지워도 됩니다. 없으면 버튼이 안 나옵니다.
+- 전단지를 열어 주는 버튼은 `link: { label: "고등부 전단지 보기", flyerId: "high" }` 처럼 씁니다. (`"high"` 또는 `"middle"`)
+- **주의 1:** 줄 끝 쉼표(`,`)를 빼먹으면 그 아래 내용이 안 보입니다. 저장 후 새로고침(F5)해서 확인하세요.
+- **주의 2:** 수강료, 정확한 수업 시간표, 강사 실명, 합격자·성적 숫자처럼 **확인되지 않은 것은 지어내지 말고** "상담으로 안내드립니다" 같은 문구로 남겨 두세요.
+- **주의 3:** 공지 내용은 지금 확인된 사실(플레이스 쿠폰, 고등부·중등부 전단지)만으로 만든 **예시 3건**입니다. 실제 공지가 생기면 지우고 새로 쓰세요.
+
+### 전단지 사진 바꾸는 법
+
+새 전단지 이미지를 `images/` 폴더에 같은 이름(`flyer-high.png`, `flyer-middle.png`)으로 덮어쓰면 끝입니다. 다른 이름으로 넣었다면 `programs` → `items` → `flyer` → `src` 의 파일 이름을 고치세요.
+
+### 글을 고친 뒤 확인하는 법
+
+`index.html`을 더블클릭해 브라우저에서 열고, 고친 부분이 보이는지 확인하면 됩니다. (인터넷에 올리기 전에 미리 보는 것도 그냥 이렇게 하면 됩니다.)
+
+---
+
+## 2. 무료로 인터넷에 올리기 (3단계)
+
+둘 중 편한 방법 하나만 하면 됩니다. **도메인은 없어도 무료 주소가 나오고**, 원하면 학원 도메인(예: `minrakprime.com`)을 나중에 연결할 수 있습니다.
+
+### 방법 A. Cloudflare Pages (가장 간단, GitHub 가입 불필요)
+
+1. **가입:** <https://dash.cloudflare.com/sign-up> 에서 이메일로 무료 가입합니다.
+2. **올리기:** 왼쪽 메뉴 **Workers & Pages → Create → Pages → Upload assets** 에서 프로젝트 이름을 `minrakprime` 으로 넣고, 이 폴더(`minrakprime-website`) 안의 파일 전체를 끌어다 놓은 뒤 **Deploy site** 를 누릅니다.
+3. **주소 확인:** 몇 초 뒤 `https://minrakprime.pages.dev` 같은 무료 주소가 만들어집니다. 이 주소를 학원 소개·플레이스·인스타 등에 넣으세요.
+   - 문구를 고친 뒤에는 같은 화면에서 새 파일을 다시 끌어다 놓으면 바로 반영됩니다.
+   - 내 도메인 연결: Cloudflare **Websites** 메뉴에서 도메인을 추가한 뒤, Pages 프로젝트 → **Custom domains → Set up a domain** 에서 도메인을 넣습니다.
+
+### 방법 B. GitHub Pages
+
+1. **가입·저장소 만들기:** <https://github.com> 무료 가입 후 **New repository** → 이름 `minrakprime-website`, **Public** 선택 → Create.
+2. **파일 올리기:** 저장소 화면에서 **Add file → Upload files** 로 이 폴더 안의 파일 전체를 올리고 **Commit changes** 를 누릅니다. (폴더째 끌어다 놓으면 `images` 폴더도 함께 올라갑니다.)
+3. **홈페이지 켜기:** 저장소 **Settings → Pages** 에서 Source 를 **Deploy from a branch**, Branch 를 **main / (root)** 로 고르고 Save. 1~2분 뒤 `https://깃허브아이디.github.io/minrakprime-website/` 주소가 열립니다.
+   - 내 도메인 연결: 같은 **Settings → Pages → Custom domain** 에 도메인을 넣고, 도메인 업체에서 안내하는 CNAME 주소를 등록합니다.
+
+### 꼭 알아 둘 점
+
+- 이 홈페이지는 **순수 HTML/CSS/JS 파일**이라 로그인·계정·데이터베이스가 없습니다. 파일을 올리는 그 계정만 관리하면 되고, 다른 사람이 내용을 바꿀 수 없습니다.
+- 수정은 언제나 내 컴퓨터(또는 이 작업공간)의 `data.js`를 고쳐서 다시 올리는 방식입니다.
+- `index.html` 맨 위의 `<title>`·`<meta name="description">` 은 검색 화면에 보이는 소개글이니, 학원 이름이 바뀔 때만 함께 고치면 됩니다.
+
+---
+
+## 3. 디자인 색·글자를 바꾸고 싶다면 (선택)
+
+`styles.css` 맨 위 `:root` 에 브랜드 색이 모여 있습니다.
+
+```css
+--navy: #0F1D36;   /* 딥 네이비 */
+--gold: #D4A843;   /* 골드 */
+--ivory: #FAF8F3;  /* 아이보리 배경 */
+```
+
+- 밝은 배경 위의 골드 글자는 `--gold-ink: #7A5A12` 를 씁니다(글자가 잘 보이도록 진한 골드). 색을 바꾸면 밝은 배경 글자 대비가 4.5:1 이상 되는지 꼭 확인하세요.
+- 글꼴은 `'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif` 순서로 쓰며, 컴퓨터에 Pretendard가 없으면 자동으로 비슷한 한글 글꼴로 보입니다. Pretendard를 항상 똑같이 보여 주고 싶다면 <https://cactus.tistory.com/306> 안내대로 웹폰트 파일을 받아 `styles.css` 맨 위에 `@font-face` 로 추가하면 됩니다.
