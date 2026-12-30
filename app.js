@@ -635,8 +635,47 @@
 
   if (studyCta && study.cafeCta && study.cafeCta.url) {
     var cafeCta = study.cafeCta;
+    var ctaButtons = '<a class="btn btn-gold btn-md" href="' + esc(cafeCta.url) + '"' + linkAttrs(cafeCta.url) + ">" + icon("cafe") + "<span>" + esc(cafeCta.label || "공식 카페 바로가기") + "</span>" + icon("arrow") + "</a>";
+    if (cafeCta.forumUrl) {
+      ctaButtons += '<a class="btn btn-outline-light btn-md" href="' + esc(cafeCta.forumUrl) + '">' + icon("users") + "<span>" + esc(cafeCta.forumLabel || "학부모님 자유토론장 바로가기") + "</span>" + icon("arrow") + "</a>";
+    }
     studyCta.innerHTML = '<p class="study-cta-text">' + esc(cafeCta.text || "") + "</p>" +
-      '<a class="btn btn-gold btn-md" href="' + esc(cafeCta.url) + '"' + linkAttrs(cafeCta.url) + ">" + icon("cafe") + "<span>" + esc(cafeCta.label || "공식 카페 바로가기") + "</span>" + icon("arrow") + "</a>";
+      '<div class="study-cta-actions">' + ctaButtons + "</div>";
+  }
+
+  /* ───────────── 5-3. 학부모님 자유토론장 (카페 · 외부 소통판) ───────────── */
+  var forum = D.forum || {};
+  setText("forumEyebrow", forum.eyebrow);
+  setText("forumTitle", forum.title);
+  setText("forumSub", forum.subtitle);
+
+  var forumGrid = $("forumGrid");
+  if (forumGrid && Array.isArray(forum.cards)) {
+    forumGrid.innerHTML = forum.cards.map(function (c) {
+      var externalUrl = isExternal(c.externalUrl) ? c.externalUrl : "";
+      var statusText = externalUrl ? (c.statusActive || "지금 이용 가능") : c.status;
+      var statusTone = externalUrl ? "open" : (c.statusTone || "pending");
+      var badge = statusText ? '<span class="forum-status forum-status--' + esc(statusTone) + '">' + esc(statusText) + "</span>" : "";
+      var actions = "";
+      if (externalUrl) {
+        actions += '<a class="btn btn-gold btn-md" href="' + esc(externalUrl) + '"' + linkAttrs(externalUrl) + ">" + icon(c.icon || "users") + "<span>" + esc(c.externalLabel || "의견 · 질문 남기기") + "</span>" + icon("arrow") + "</a>";
+      }
+      if (c.cta && c.cta.url) {
+        var ctaLabel = String(c.cta.label || "").replace("{phone}", phone);
+        var ctaClass = externalUrl ? "btn btn-outline-ink btn-md" : "btn btn-gold btn-md";
+        actions += '<a class="' + ctaClass + '" href="' + esc(c.cta.url) + '"' + linkAttrs(c.cta.url) + ">" + icon(c.cta.icon || "phone") + "<span>" + esc(ctaLabel) + "</span></a>";
+      }
+      return '<article class="forum-card">' +
+        '<div class="forum-card-top">' +
+          '<span class="forum-icon">' + icon(c.icon || "cafe") + "</span>" +
+          badge +
+        "</div>" +
+        '<h3 class="forum-card-title">' + esc(c.title) + "</h3>" +
+        '<p class="forum-card-desc">' + esc(c.description) + "</p>" +
+        (actions ? '<div class="forum-actions">' + actions + "</div>" : "") +
+        (c.note ? '<p class="forum-note">' + icon("checkSm") + "<span>" + esc(c.note) + "</span></p>" : "") +
+        "</article>";
+    }).join("");
   }
 
   /* ───────────── 6. 안내자료 · 공식 채널 ───────────── */

@@ -1149,6 +1149,72 @@ dialog.lightbox::backdrop { background: rgba(6, 12, 24, .8); }
 }
 .study-cta:empty { display: none; }
 .study-cta-text { font-size: 16px; font-weight: 700; line-height: 1.55; color: var(--on-dark); }
+.study-cta-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+
+/* ───────────── 학부모님 자유토론장 (#forum · 자료실 아래) ───────────── */
+.forum { background: var(--ivory); }
+.forum-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.forum-card {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 28px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.forum-card:hover { transform: translateY(-4px); border-color: rgba(212, 168, 67, .65); box-shadow: var(--shadow-md); }
+.forum-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.forum-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(212, 168, 67, .42);
+  border-radius: 14px;
+  background: var(--gold-tint);
+  color: var(--gold-ink);
+}
+.forum-icon .icon { width: 26px; height: 26px; }
+.forum-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.forum-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.forum-status--open { background: #E4F5EE; border-color: rgba(11, 92, 69, .35); color: #0B5C45; }
+.forum-status--pending { background: var(--gold-tint); border-color: rgba(212, 168, 67, .55); color: var(--gold-ink); }
+.forum-card-title {
+  margin-bottom: 10px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -.015em;
+  color: var(--navy);
+}
+.forum-card-desc { font-size: 15.5px; line-height: 1.75; color: var(--muted); }
+.forum-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.forum-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-strong);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.forum-note .icon { width: 15px; height: 15px; margin-top: 3px; color: var(--gold-ink); }
 
 /* ───────────── 공통 배지 (학부·학년·분류) ───────────── */
 .badge {
@@ -1454,6 +1520,9 @@ dialog.read-modal::backdrop { background: rgba(6, 12, 24, .72); }
 @media (max-width: 1100px) {
   .study-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 768px) {
+  .forum-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
 @media (max-width: 720px) {
   .study-filters { gap: 8px; }
   .study-tab { padding: 10px 15px; font-size: 14px; }
@@ -1464,6 +1533,12 @@ dialog.read-modal::backdrop { background: rgba(6, 12, 24, .72); }
   .study-card-title { font-size: 18px; }
   .study-cta { padding: 22px 20px; text-align: center; }
   .study-cta .btn { width: 100%; }
+  .study-cta-actions { width: 100%; flex-direction: column; }
+
+  .forum-card { padding: 24px 20px 22px; }
+  .forum-card-title { font-size: 20px; }
+  .forum-actions { width: 100%; flex-direction: column; }
+  .forum-actions .btn { width: 100%; }
 
   .notice-btn { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 22px 20px; }
   .notice-meta { flex-direction: row; align-items: center; gap: 10px; padding-top: 0; }
