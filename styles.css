@@ -42,6 +42,7 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-x: clip;
 }
 html.is-lightbox-open { overflow: hidden; }
 
@@ -575,7 +576,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
 .feature-body { font-size: 15px; line-height: 1.75; color: var(--muted); }
 
 /* ───────────── 과정 안내 ───────────── */
-.program-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.program-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .program-card {
   display: flex;
   flex-direction: column;
@@ -1332,6 +1333,9 @@ dialog.read-modal::backdrop { background: rgba(6, 12, 24, .72); }
 @media (max-width: 1100px) {
   .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .channel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .program-grid { gap: 18px; }
+  .program-body { padding: 24px 22px 26px; }
+  .program-title { font-size: 21px; }
   .hero-inner { gap: 40px; }
   .hero-stats { gap: 14px 24px; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
