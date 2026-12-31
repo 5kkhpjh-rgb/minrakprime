@@ -517,17 +517,34 @@
   setText("studySub", study.subtitle);
 
   var studyFilters = $("studyFilters");
+  var studySkillFilters = $("studySkillFilters");
   var studySubfilters = $("studySubfilters");
   var studyGrid = $("studyGrid");
   var studyCta = $("studyCta");
   var studyItems = Array.isArray(study.items) ? study.items : [];
   var studyGroups = study.groups || {};
   var studyGrades = study.grades || {};
-  var studyState = { group: "all", grade: "all" };
+  var studySkills = study.skills || {};
+  var studyState = { group: "all", grade: "all", skill: "all" };
   registerReadables("study", studyItems);
 
   function studyGroupOrder() {
     return (Array.isArray(study.filterOrder) && study.filterOrder.length) ? study.filterOrder : Object.keys(studyGroups);
+  }
+
+  function studySkillOrder() {
+    return (Array.isArray(study.skillOrder) && study.skillOrder.length) ? study.skillOrder : Object.keys(studySkills);
+  }
+
+  function studySkillList(it) {
+    var s = it && it.skillType;
+    if (!s) return [];
+    return Array.isArray(s) ? s : [s];
+  }
+
+  function studyMatchesSkill(it, skillId) {
+    if (skillId === "all") return true;
+    return studySkillList(it).indexOf(skillId) !== -1;
   }
 
   function studyCount(filterFn) {
@@ -543,7 +560,7 @@
       }));
       studyFilters.innerHTML = tabs.map(function (t) {
         var active = studyState.group === t.id;
-        var count = t.id === "all" ? studyItems.length : studyCount(function (it) { return it.group === t.id; });
+        var count = t.id === "all" ? studyCount(function (it) { return studyMatchesSkill(it, studyState.skill); }) : studyCount(function (it) { return it.group === t.id && studyMatchesSkill(it, studyState.skill); });
         return '<button class="study-tab' + (t.theme ? " study-tab--" + t.theme : "") + (active ? " is-active" : "") + '" type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" data-study-group="' + esc(t.id) + '">' +
           (t.theme ? '<span class="study-tab-dot" aria-hidden="true"></span>' : "") +
           "<span>" + esc(t.label) + "</span>" +
@@ -551,7 +568,25 @@
           "</button>";
       }).join("");
     }
+    renderStudySkillTabs();
     renderStudySubTabs();
+  }
+
+  function renderStudySkillTabs() {
+    if (!studySkillFilters) return;
+    var tabs = [{ id: "all", label: study.skillAllLabel || "전체" }].concat(studySkillOrder().map(function (sid) {
+      var sk = studySkills[sid] || {};
+      return { id: sid, label: sk.label || sid };
+    }));
+    studySkillFilters.innerHTML = tabs.map(function (t) {
+      var active = studyState.skill === t.id;
+      var count = studyCount(function (it) {
+        if (studyState.group !== "all" && it.group !== studyState.group) return false;
+        if (studyState.grade !== "all" && it.grade !== studyState.grade) return false;
+        return studyMatchesSkill(it, t.id);
+      });
+      return '<button class="study-subtab study-skilltab' + (active ? " is-active" : "") + '" type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" data-study-skill="' + esc(t.id) + '">' + esc(t.label) + '<span class="study-subtab-count">' + count + "</span></button>";
+    }).join("");
   }
 
   function renderStudySubTabs() {
@@ -561,14 +596,16 @@
     if (!grades.length) {
       studySubfilters.hidden = true;
       studySubfilters.innerHTML = "";
+      if (studySkillFilters) studySkillFilters.classList.add("is-alone");
       return;
     }
+    if (studySkillFilters) studySkillFilters.classList.remove("is-alone");
     studySubfilters.hidden = false;
     var html = '<button class="study-subtab' + (studyState.grade === "all" ? " is-active" : "") + '" type="button" role="tab" aria-selected="' + (studyState.grade === "all" ? "true" : "false") + '" data-study-grade="all">' + esc(study.subAllLabel || "전체") + "</button>";
     html += grades.map(function (g) {
       var label = studyGrades[g] || g;
       var active = studyState.grade === g;
-      var count = studyCount(function (it) { return it.group === gid && it.grade === g; });
+      var count = studyCount(function (it) { return it.group === gid && it.grade === g && studyMatchesSkill(it, studyState.skill); });
       return '<button class="study-subtab' + (active ? " is-active" : "") + '" type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" data-study-grade="' + esc(g) + '">' + esc(label) + '<span class="study-subtab-count">' + count + "</span></button>";
     }).join("");
     studySubfilters.innerHTML = html;
@@ -579,10 +616,12 @@
     var list = studyItems.filter(function (it) {
       if (studyState.group !== "all" && it.group !== studyState.group) return false;
       if (studyState.grade !== "all" && it.grade !== studyState.grade) return false;
+      if (!studyMatchesSkill(it, studyState.skill)) return false;
       return true;
     });
     if (!list.length) {
-      studyGrid.innerHTML = '<p class="notice-empty study-empty">' + esc(study.emptyText || "해당 학년의 자료가 준비 중입니다.") + "</p>";
+      var emptyMsg = (studyState.skill !== "all" && study.skillEmptyText) ? study.skillEmptyText : (study.emptyText || "해당 학년의 자료가 준비 중입니다.");
+      studyGrid.innerHTML = '<p class="notice-empty study-empty">' + esc(emptyMsg) + "</p>";
       return;
     }
     studyGrid.innerHTML = list.map(function (it) {
@@ -623,11 +662,23 @@
       applyStudyFilter(btn.getAttribute("data-study-group"));
     });
   }
+  if (studySkillFilters) {
+    studySkillFilters.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-study-skill]");
+      if (!btn) return;
+      var sid = btn.getAttribute("data-study-skill");
+      if (sid !== "all" && !studySkills[sid]) return;
+      studyState.skill = sid;
+      renderStudyTabs();
+      renderStudyGrid();
+    });
+  }
   if (studySubfilters) {
     studySubfilters.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-study-grade]");
       if (!btn) return;
       studyState.grade = btn.getAttribute("data-study-grade");
+      renderStudySkillTabs();
       renderStudySubTabs();
       renderStudyGrid();
     });

@@ -41,10 +41,10 @@ window.SITE_DATA = {
   nav: {
     links: [
       { label: "합격실적", href: "#results" },                     // 년도별 합격 명단 + 합격증 갤러리
-      { label: "초등부", href: "#study", filter: "elementary" }, // 자료실로 이동 + 초등부 탭 자동 선택
+      { label: "초등부", href: "#study", filter: "elementary" }, // 학습방으로 이동 + 초등부 탭 자동 선택
       { label: "중·고등부", href: "#program" },                  // 과정 안내(고등부·중등부)로 이동
-      { label: "입시자료", href: "#notices" },
-      { label: "자료실", href: "#study" },
+      { label: "최신 소식", href: "#notices" },
+      { label: "학습방", href: "#study" },
     ],
     // 모바일 햄버거 메뉴 맨 아래에만 추가로 보이는 링크 (PC 메뉴에는 나오지 않음)
     mobileExtraLinks: [
@@ -344,12 +344,56 @@ window.SITE_DATA = {
      · 정확히 확인된 사실만 쓰고, 바뀔 수 있는 일정·수치는 '기준일'을 함께 적으세요.
      ───────────────────────────────────────────────────────────── */
   notices: {
-    eyebrow: "ADMISSIONS",
-    title: "입시자료",
-    subtitle: "최신 입시 일정과 교육부 정책 핵심만 깔끔하게 모아 둡니다. 카드를 누르면 전체 내용을 볼 수 있습니다.",
+    eyebrow: "NEWS & ADMISSIONS",
+    title: "최신 소식 · 입시자료",
+    subtitle: "학원의 최신 소식과 입시 일정·교육부 정책 핵심을 깔끔하게 모아 둡니다. 카드를 누르면 전체 내용을 볼 수 있습니다.",
     emptyText: "등록된 입시자료가 아직 없습니다.",
     readLabel: "전체 내용 보기",
     items: [
+      {
+        id: "cafe-45-high-winter-70min",
+        date: "2026.12.30",
+        category: "카페 · 모집",
+        title: "고등부 겨울방학 모집 — 70분 시간표와 오답 재적용",
+        summary: "고1·고2·고3 겨울방학엔 양보다 실전 70분 시간표(듣기 25분·독해 45분)와 오답 재적용입니다. 수업 구성과 상담 안내를 확인하세요.",
+        content: [
+          { t: "p", text: "고등부 겨울방학 모집 안내입니다. 고1·고2·고3 모두 겨울방학에 늘려야 할 것은 문제집 양이 아니라 70분 시간표와 오답 재적용입니다. 학원 카페에 올린 모집 글의 핵심만 정리했습니다." },
+          { t: "h", text: "겨울방학에 흔들리는 세 가지" },
+          { t: "list", items: [
+            "문제집은 새로 사는데 지난 모의고사 오답은 그대로 남아 있습니다.",
+            "시간을 재지 않고 지문을 끝까지 해석하다 보면 70분 안에 끝내지 못합니다.",
+            "한 번 보고 끝난 학평은 다음 시험에서 같은 유형을 또 틀립니다.",
+          ] },
+          { t: "h", text: "70분 시간표 — 듣기 25분 · 독해 45분" },
+          { t: "table", head: ["구간", "시간", "운영 방법"], rows: [
+            ["듣기", "25분", "17문항 방송 25분은 줄일 수 없으므로 듣기에만 씁니다."],
+            ["독해", "45분", "28문항 · 문항당 1분 30초 남짓, 주제·제목 1분·빈칸·순서 2분 안에 끝내는 순서를 정합니다."],
+            ["실전 모의고사", "매주 70분", "시간을 재고 푼 뒤 즉시 피드백으로 어디서 시간을 잃었는지 확인합니다."],
+          ] },
+          { t: "h", text: "오답 재적용 — 점수가 오르는 지점" },
+          { t: "list", items: [
+            "틀린 문제를 노트에 옮겨 적기만 하면 다음 시험에서 바뀌지 않습니다.",
+            "틀린 이유를 한 줄로 적고 어휘인지, 구문인지, 시간인지 나눠 봅니다.",
+            "그 이유를 다음 주 모의고사 같은 유형에서 다시 만나 고칩니다.",
+          ] },
+          { t: "h", text: "수업 구성" },
+          { t: "list", items: [
+            "원장·부원장 직강",
+            "직독직해·끊어 읽기로 구문을 잡습니다.",
+            "어법 3대 풀이 틀(분사·절의 연결·수의일치)",
+            "매주 실전 모의고사와 즉시 피드백",
+            "1:1 학습 피드백",
+          ] },
+          { t: "h", text: "모집 및 상담 안내" },
+          { t: "check", items: [
+            "대상: 고1 · 고2 · 고3",
+            "내신과 수능을 한 흐름으로 지도합니다.",
+            "무료 레벨테스트와 학습진단 후 상담을 거쳐 반을 배정합니다.",
+          ] },
+          { t: "note", text: "상담 안내: 민락 프라임 영어전문학원 031-876-8858 · 경기도 의정부시 오목로 225번길 140, 501호 성산타워" },
+        ],
+        link: { label: "카페 원문 보기", url: "https://cafe.naver.com/gray97vrz/45" },
+      },
       {
         id: "admission-2027-rule-update",
         date: "2026.12.31",
@@ -702,12 +746,22 @@ window.SITE_DATA = {
        해당 학부·학년 탭에 자동으로 들어갑니다. (예: 숙제자료·수업일정·어휘 글)
      ───────────────────────────────────────────────────────────── */
   study: {
-    eyebrow: "STUDY RESOURCES",
-    title: "자료실",
-    subtitle: "초등부·중등부·고등부별, 학년별로 꼭 필요한 핵심만 골라 정리한 요약 자료실입니다. 단순히 외우기보다 직접 읽고 해석하며 익힐 수 있도록 구성했습니다. 초등 고학년부터 직독직해와 기초 영작으로 고등부 선행의 바탕을 다집니다. 학부 탭과 학년 탭을 누르고, 카드를 클릭하면 전체 내용을 볼 수 있습니다.",
+    eyebrow: "STUDY ROOM · RESOURCES",
+    title: "학습방 · 자료실",
+    subtitle: "초등부·중등부·고등부별, 학년별로 꼭 필요한 핵심만 골라 정리한 요약 자료실입니다. 단순히 외우기보다 직접 읽고 해석하며 익힐 수 있도록 구성했습니다. 초등 고학년부터 직독직해와 기초 영작으로 고등부 선행의 바탕을 다집니다. 학부·학년 탭과 함께 어법·어휘·독해 영역 탭으로 골라 보고, 카드를 클릭하면 전체 내용을 볼 수 있습니다.",
     filterAllLabel: "전체",
     filterOrder: ["elementary", "middle", "high"],
     subAllLabel: "전체",
+    // 학습 영역(어법·어휘·독해) 필터 — 각 항목의 skillType 값과 연결됩니다.
+    // skillType: "grammar"(어법) | "vocab"(어휘) | "reading"(독해), 둘 이상이면 배열로 적습니다(예: ["grammar", "vocab"]).
+    skillAllLabel: "전체",
+    skillEmptyText: "선택한 영역의 자료가 아직 준비 중입니다. 다른 영역 탭을 눌러 보세요.",
+    skillOrder: ["grammar", "vocab", "reading"],
+    skills: {
+      grammar: { label: "어법" },
+      vocab: { label: "어휘" },
+      reading: { label: "독해" },
+    },
     readLabel: "전체 내용 보기",
     emptyText: "해당 학년의 자료가 준비 중입니다.",
     groups: {
@@ -734,6 +788,7 @@ window.SITE_DATA = {
         group: "elementary",
         grade: "초4",
         tag: "기초 어휘·직독직해",
+        skillType: ["vocab", "reading"],
         title: "초4 기초 필수 영단어·짧은 글 직독직해",
         summary: "주제별 초등 기초 영단어를 익히고, 짧은 글을 앞에서부터 바로 읽고 해석하는 직독직해 연습을 시작합니다.",
         content: [
@@ -776,6 +831,7 @@ window.SITE_DATA = {
         group: "elementary",
         grade: "초5",
         tag: "문장·직독직해·영작",
+        skillType: ["grammar", "reading"],
         title: "초5 필수 문장 패턴·기초 리딩·직독직해",
         summary: "be동사·일반동사 기본 문장 5패턴을 익히고, 짧은 글을 직독직해로 읽은 뒤 배운 표현으로 짧은 영작을 해 봅니다.",
         content: [
@@ -820,6 +876,7 @@ window.SITE_DATA = {
         group: "elementary",
         grade: "초6",
         tag: "예비중1 문법·서술형",
+        skillType: "grammar",
         title: "초6 예비중1 기초 영문법·서술형 대비",
         summary: "중등 영어로 넘어가기 전에 꼭 잡아야 할 be동사와 일반동사·3인칭 단수·부정문·의문문을 독해와 기초 영작으로 연결해 익힙니다.",
         content: [
@@ -869,6 +926,7 @@ window.SITE_DATA = {
         group: "middle",
         grade: "중1",
         tag: "어법",
+        skillType: "grammar",
         title: "중1 중등 기초 필수 어법 TOP 5",
         summary: "수일치·시제·관계사·분사구문·가정법 — 내신과 고등 어법의 뼈대가 되는 5가지를 예문과 함께 정리했습니다.",
         content: [
@@ -926,6 +984,7 @@ window.SITE_DATA = {
         group: "middle",
         grade: "중2",
         tag: "내신·서술형",
+        skillType: ["grammar", "vocab"],
         title: "중2 내신 서술형·단어 체크리스트",
         summary: "서술형에서 감점되는 6가지 조건과, 시험 전날까지 단어를 점검하는 체크리스트를 한 장에 모았습니다.",
         content: [
@@ -962,6 +1021,7 @@ window.SITE_DATA = {
         group: "middle",
         grade: "중3",
         tag: "예비고1 구문·어휘",
+        skillType: ["reading", "vocab"],
         title: "중3 예비고1 연결 구문·어휘 마무리",
         summary: "긴 문장을 끊어 읽고 해석하는 연습을 바탕으로, 고등 영어로 이어지는 5형식·관계사·분사구문·가정법 구문과 접두사·접미사 어휘를 정리했습니다.",
         content: [
@@ -996,6 +1056,7 @@ window.SITE_DATA = {
         group: "middle",
         grade: "중3",
         tag: "예비고1 겨울방학",
+        skillType: ["grammar", "vocab", "reading"],
         title: "중3 예비고1 겨울방학 8주 영어 실천 체크표",
         summary: "고1 첫 3월 학평과 내신 5등급제를 앞둔 중3 학생이 8주 동안 어휘·구문·어법·모의고사를 스스로 점검할 수 있는 주차별 체크표입니다.",
         content: [
@@ -1027,6 +1088,7 @@ window.SITE_DATA = {
         group: "high",
         grade: "고1",
         tag: "내신·서술형",
+        skillType: "grammar",
         title: "고1 내신 서술형·어법 감점 방지 체크리스트",
         summary: "고1 내신에서 자주 감점되는 서술형 6단계 조건과, 시험에 반복 출제되는 어법 포인트를 한 장에 정리했습니다.",
         content: [
@@ -1064,6 +1126,7 @@ window.SITE_DATA = {
         group: "high",
         grade: "고1",
         tag: "어법·수의일치",
+        skillType: "grammar",
         title: "어법 3대 풀이 틀, 이 안에서 고르면 1분! 주어 찾기·수의일치 10문제",
         summary: "동명사·that절·what절 주어는 모두 단수, -ing가 명사를 꾸미는 현재분사면 뒤 명사가 주어입니다. 3대 풀이 틀과 실전 10문제, 정답·한 줄 해설.",
         content: [
@@ -1116,6 +1179,7 @@ window.SITE_DATA = {
         group: "high",
         grade: "고1",
         tag: "어법·수의일치",
+        skillType: "grammar",
         title: "어법 3대 풀이 틀, 이 안에서 고르면 1분! 부분 주어·a number of 10문제",
         summary: "분수·비율·some·all·most of와 a number of·the number of, when절·what절 주어 10문제를 3대 풀이 틀로 풉니다. 정답·한 줄 해설 포함.",
         content: [
@@ -1170,6 +1234,7 @@ window.SITE_DATA = {
         group: "high",
         grade: "고1",
         tag: "어법·수의일치",
+        skillType: "grammar",
         title: "어법 3대 풀이 틀, 이 안에서 고르면 1분! one of·비율 주어·관계사절 10문제",
         summary: "one of·one out of 뒤에는 복수명사가 와도 주어는 단수 one, 비율 주어는 of 뒤 명사에 맞춥니다. who절·why절을 걷어내는 관계사절 주어 10문제.",
         content: [
@@ -1224,6 +1289,7 @@ window.SITE_DATA = {
         group: "high",
         grade: "고1",
         tag: "어법·수의일치",
+        skillType: "grammar",
         title: "어법 3대 풀이 틀, 이 안에서 고르면 1분! 관계사절·동격절 주어 10문제",
         summary: "관계사절(who·which·that)을 괄호로 걷어내고 선행사에 수를 맞춥니다. Those·Everything·the fact that·much of what 주어를 다루는 10문제.",
         content: [
@@ -1274,12 +1340,113 @@ window.SITE_DATA = {
         ],
         link: { label: "공식 카페에서 이 문제 보기", url: "https://cafe.naver.com/gray97vrz/44" },
       },
+      {
+        id: "high-grammar5",
+        group: "high",
+        grade: "고1",
+        tag: "어법·도치",
+        skillType: "grammar",
+        title: "어법 3대 풀이 틀 — 도치·관계사절 주어 10문제",
+        summary: "주어·동사 찾기부터 분사·절의 연결·수의일치까지 1분 안에 끝내는 어법 3대 풀이 틀과 도치·관계사절 주어 실전 10문제 해설입니다.",
+        content: [
+          { t: "h", text: "어법 3대 풀이 틀" },
+          { t: "p", text: "출발: 주어·동사부터 찾기" },
+          { t: "list", items: [
+            "① 분사 — 현재분사 뒤 = 명사 / 과거분사 뒤 = 전치사·부사·없음",
+            "② 절의 연결 — 완전한 절 → 접속사·관계부사·전치사＋관계대명사 / 불완전한 절 → 관계사",
+            "③ 수의일치 — 주어·동사 사이가 멀 때 단·복수 맞추기",
+          ] },
+          { t: "h", text: "오늘의 핵심 스킬 (도치와 주어 찾기)" },
+          { t: "list", items: [
+            "① 관계사절 which는 괄호, 진짜 선행사에 수를 맞춤 / 예) The number of books that are sold has risen.",
+            "② There＋동사＋주어 → 동사는 뒤의 진주어에 맞춤 / 예) There were calls from her students.",
+            "③ 부정어(Not only·Hardly)가 문두 → 주어·동사 도치 / 예) Not only did she sing, but she also danced.",
+            "④ Only＋부사(구·절)가 문두 → 주어·동사 도치 / 예) Only then did he realize the truth.",
+            "⑤ neither·so는 앞 동사를 받아 동사＋주어로 도치 / 예) I was tired, and so was she.",
+            "⑥ 가정법 if 생략 → Had·Were가 주어 앞으로 / 예) Had I known it, I would have called you.",
+          ] },
+          { t: "h", text: "실전문제 1~10번" },
+          { t: "list", items: [
+            "1. Research at Lancaster University's Department of Psychology has shown that listeners to news reports presented in an accent with which they are not familiar (retain / retains) a lot less information than when the report is presented in good \"received pronunciation (RP)\".",
+            "2. You have a fine organization and there are many aspects of the position, which (is very appealing / are very appealing) to me.",
+            "3. Insistence, against the patient's wishes, that death be postponed by every means available (is / are) contrary to law and practice.",
+            "4. The country's tourist organization highlighted the need to diversify travel programs, which currently (has / have) a heavy focus on star-oriented marketing, to appeal to other travellers too.",
+            "5. Then there (was / were) telephone calls from men asking for her husband, a few calling at the house.",
+            "6. (Had it not been / It had not been) for good friends, I would have given up my life.",
+            "7. Not only they perform their work better but they also do it more quickly. (선택지 없이 틀린 부분을 바르게 고치는 문제)",
+            "8. My father stood on the platform nervously looking at his watch. I couldn't think of anything to say and neither (he could / could he).",
+            "9. Only then the 'Kong Mountains' disappeared from maps. (선택지 없이 틀린 부분을 바르게 고치는 문제)",
+            "10. (This had not happened / Had this not happened), Johnny would have died then there.",
+          ] },
+          { t: "h", text: "정답 및 한 줄 해설" },
+          { t: "list", items: [
+            "1번 정답: retain ― that절의 주어는 listeners(복수), presented ~ familiar은 listeners를 꾸미는 분사구",
+            "2번 정답: are very appealing ― which의 선행사는 many aspects(복수), appeal은 자동사",
+            "3번 정답: is ― 주어는 Insistence(단수), that절은 동격절이고 against ~ wishes는 삽입구",
+            "4번 정답: have ― which의 선행사는 travel programs(복수), 앞 문장 전체가 아님",
+            "5번 정답: were ― 유도부사 there 뒤의 진주어는 telephone calls(복수)",
+            "6번 정답: Had it not been ― 가정법 과거완료에서 if가 생략되면 Had＋주어 도치",
+            "7번 정답: do they perform ― 부정어 Not only가 문두에 오면 도치 (they perform → do they perform)",
+            "8번 정답: could he ― neither 뒤에도 동사＋주어 도치 (he could → could he)",
+            "9번 정답: did the 'Kong Mountains' disappear ― Only＋부사 then이 문두에 오면 도치 (disappear → did ... disappear)",
+            "10번 정답: Had this not happened ― 가정법 과거완료 if 생략 도치 (This had not happened → Had this not happened)",
+          ] },
+          { t: "h", text: "마무리" },
+          { t: "p", text: "문법은 이 3가지 틀안에서 접근하자! 이 방식으로 고르면 1분 안에 풀 수 있습니다." },
+          { t: "note", text: "민락 프라임 영어전문학원 · 상담 031-876-8858 · 같은 내용을 공식 카페에서도 볼 수 있습니다." },
+        ],
+        link: { label: "카페 원문 · 10문제 전체 보기", url: "https://cafe.naver.com/gray97vrz/46" },
+      },
+      {
+        id: "high-vocab1",
+        group: "high",
+        grade: "고1",
+        tag: "어휘·혼동어",
+        skillType: "vocab",
+        title: "수능·내신 빈출 혼동·추상 어휘 20선",
+        summary: "affect/effect, adapt/adopt처럼 한 글자만 다른 혼동어부터 retain·diversify·postpone·inevitable·underlying까지, 수능·내신에 반복 출제되는 어휘 20개를 뜻·예문·주의점으로 정리했습니다.",
+        content: [
+          { t: "p", text: "어법 3대 풀이 틀 도치·관계사절 주어 10문제에 나온 retain·diversify·postpone·contrary·appeal까지, 수능과 내신 독해에서 뜻이 헷갈리거나 추상적이어서 자주 틀리는 어휘 20개를 한 장에 모았습니다." },
+          { t: "h", text: "빈출 혼동·추상 어휘 20선" },
+          { t: "table", head: ["단어", "핵심 뜻", "1줄 예문 / 주의"], rows: [
+            ["affect / effect", "영향을 주다(동사) / 영향(명사)", "Smoking affects your health. · It had a big effect on sales. / 동사 자리엔 affect, 관사 뒤 명사 자리엔 effect"],
+            ["adapt / adopt", "적응하다 / 채택하다", "She adapted quickly to the new school. · The school adopted a new rule. / a-dapt(맞추다)와 a-dopt(받아들이다)"],
+            ["retain", "(계속) 유지하다, 보유하다", "The academy retains its top teachers. / re(뒤)＋tain(잡다) → 붙잡아 두다"],
+            ["diversify", "다양화하다", "The country wants to diversify its trade. / diverse(다양한)＋-ify(…하게 하다)"],
+            ["postpone", "연기하다 (= put off)", "The match was postponed because of rain. / post(뒤)＋pone(놓다) → 뒤로 미루다"],
+            ["contrary", "반대의, 반대되는", "Contrary to popular belief, it is safe. / contrary to＋명사 (…와 반대로)"],
+            ["appeal", "호소하다, 매력 있다 / 항소", "The ad appeals to young buyers. / appeal to＋사람, appeal for (간청하다)"],
+            ["attribute A to B", "A를 B의 덕·탓으로 돌리다", "He attributes his success to hard work. / contribute to(기여하다)와 구분"],
+            ["implement", "시행하다, 실행하다", "The city implemented a new policy. / policy·plan·rule과 자주 어울립니다"],
+            ["inevitable", "피할 수 없는, 불가피한", "Change is inevitable. / 부사 inevitably, 명사 inevitability"],
+            ["substantial", "상당한, 실질적인", "She made a substantial improvement. / substance(실체·본질)에서 온 말"],
+            ["distinguish", "구별하다", "It is hard to distinguish the twins. / distinguish A from B = tell A from B"],
+            ["acknowledge", "인정하다, 받았다는 것을 알리다", "He acknowledged his mistake. / ac(…쪽으로)＋knowledge(앎) → 알고 인정하다"],
+            ["conventional", "관습적인, 통념적인", "Conventional farming uses pesticides. / convention(관습·회의)＋-al"],
+            ["diminish", "줄이다, 줄어들다", "The pain gradually diminished. / decrease와 같은 방향, 반대는 increase"],
+            ["emphasize", "강조하다", "The teacher emphasized the key point. / 명사 emphasis, 형용사 emphatic"],
+            ["facilitate", "촉진하다, 쉽게 하다", "Practice facilitates learning. / facility(시설)와 철자는 비슷해도 뜻은 '쉽게 하다'"],
+            ["fluctuate", "오르내리다, 변동하다", "Prices fluctuate from week to week. / 명사 fluctuation"],
+            ["maintain", "유지하다, 주장하다", "He maintained his innocence. / retain(보유)과 구분 — maintain은 유지·주장"],
+            ["underlying", "근본적인, 표면 아래의", "We should find the underlying cause. / under(아래)＋lie(놓이다) → 밑에 깔린"],
+          ] },
+          { t: "h", text: "암기 팁 3가지" },
+          { t: "list", items: [
+            "① 한 글자만 다른 짝(adapt/adopt, affect/effect)은 빈칸에 직접 넣어 문장으로 확인합니다.",
+            "② 추상 어휘는 어근으로 묶습니다 — tain(잡다): retain·maintain, pose(놓다): postpone.",
+            "③ 예문을 소리 내어 3번 읽고, 다음 날·3일 뒤·7일 뒤에 다시 점검합니다.",
+          ] },
+          { t: "note", text: "민락 프라임 영어전문학원 · 상담 031-876-8858 · 홈페이지 학습방에서 어법·어휘·독해 자료를 함께 볼 수 있습니다." },
+        ],
+        link: { label: "학원 카페에서 어휘 자료 더 보기", url: "https://cafe.naver.com/gray97vrz" },
+      },
       /* ── 고등부 · 고2 ─────────────────────────────────────────── */
       {
         id: "high-reading",
         group: "high",
         grade: "고2",
         tag: "독해",
+        skillType: "reading",
         title: "고2 모의고사 독해 지문 구조 4유형",
         summary: "주제·빈칸·순서·삽입 4개 유형의 지문 구조와 풀이 전략, 모의고사 시간 배분 가이드를 정리했습니다.",
         content: [
@@ -1306,6 +1473,7 @@ window.SITE_DATA = {
         group: "high",
         grade: "고3",
         tag: "어휘·시간 전략",
+        skillType: "vocab",
         title: "고3 수능 빈출 혼동 어휘 15쌍 · 시간 배분 전략",
         summary: "adapt/adopt처럼 철자가 비슷하거나 뜻이 헷갈리는 시험 빈출 어휘 15쌍을 예문 속에서 익히고, 수능 영어 70분 시간 배분 전략을 정리했습니다.",
         content: [
