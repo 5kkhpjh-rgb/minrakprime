@@ -175,6 +175,9 @@
           <h2 class="section-title" id="noticesTitle"></h2>
           <p class="section-sub" id="noticesSub"></p>
         </header>
+        <div class="notice-tools">
+          <button class="notice-reopen" id="eventPopupReopen" type="button"><span class="notice-reopen-dot" aria-hidden="true"></span>합격·공지 팝업 다시 보기</button>
+        </div>
         <div class="notice-list" id="noticeList"></div>
       </div>
     </section>
@@ -225,6 +228,7 @@
 
     <!-- ───────────── 오시는 길 · 상담 문의 ───────────── -->
     <section class="section location" id="location" aria-labelledby="locationTitle">
+      <span id="contact" class="anchor-target" aria-hidden="true"></span>
       <div class="container">
         <header class="section-head">
           <p class="eyebrow" id="locationEyebrow"></p>
@@ -328,6 +332,51 @@
       </figure>
       <button class="result-lb-nav result-lb-next" id="resultLightboxNext" type="button" aria-label="다음 합격증"></button>
     </div>
+  </dialog>
+
+  <!-- 합격 축하 · 정시·겨울방학 안내 팝업 -->
+  <dialog class="event-popup" id="eventPopup" aria-labelledby="eventPopupTitle" aria-describedby="eventPopupDesc">
+    <article class="event-popup-panel">
+      <button class="event-popup-close" id="eventPopupClose" type="button" aria-label="팝업 닫기"></button>
+      <div class="event-popup-scroll">
+        <div class="event-popup-inner">
+          <p class="event-popup-badge">2027학년도 대입 · 정시 D-3</p>
+          <h2 class="event-popup-title" id="eventPopupTitle">합격 축하</h2>
+          <p class="event-popup-sub" id="eventPopupDesc">2027학년도 대입 합격 축하 &amp; 정시·겨울방학 안내</p>
+          <div class="event-popup-rule" aria-hidden="true"><span></span></div>
+
+          <div class="event-popup-hero">
+            <p class="event-popup-hero-label">민락프라임 합격 실적</p>
+            <p class="event-popup-hero-main">합격 <strong>33</strong>건</p>
+            <p class="event-popup-hero-sub">2019~2025학년도 누적 · 합격증 39장</p>
+          </div>
+
+          <div class="event-popup-box">
+            <p class="event-popup-box-title">2027 정시 · 겨울방학 안내</p>
+            <ul class="event-popup-list">
+              <li><span class="event-popup-label">정시 원서접수</span><span class="event-popup-value">1.4(월)~1.7(목) · D-3</span></li>
+              <li><span class="event-popup-label">전문대 원서접수</span><span class="event-popup-value">1.4(월)~1.20(수)</span></li>
+              <li><span class="event-popup-label">새 규칙</span><span class="event-popup-value">마감 3시간 전 경쟁률 공개</span></li>
+              <li><span class="event-popup-label">겨울방학 모집</span><span class="event-popup-value">예비중등부 · 고등부 상담</span></li>
+            </ul>
+          </div>
+
+          <a class="event-popup-phone" href="tel:0318768858">
+            <span class="event-popup-phone-label">상담 문의</span>
+            <span class="event-popup-phone-number">031-876-8858</span>
+          </a>
+
+          <div class="event-popup-actions">
+            <a class="btn btn-gold btn-md event-popup-btn" href="#notices" data-popup-link>자세히 보기</a>
+            <a class="btn btn-outline-gold btn-md event-popup-btn" href="#contact" data-popup-link>상담 안내</a>
+          </div>
+        </div>
+      </div>
+      <footer class="event-popup-foot">
+        <button class="event-popup-hide" id="eventPopupHideToday" type="button">오늘 하루 보지 않기</button>
+        <button class="event-popup-dismiss" id="eventPopupDismiss" type="button">닫기</button>
+      </footer>
+    </article>
   </dialog>
 
   <noscript>

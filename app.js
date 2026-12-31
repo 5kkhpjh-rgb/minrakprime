@@ -487,7 +487,12 @@
   setText("noticesSub", notices.subtitle);
   var noticeList = $("noticeList");
   if (noticeList) {
-    var noticeItems = Array.isArray(notices.items) ? notices.items : [];
+    // 최신 날짜(YYYY.MM.DD)가 위로 오도록 정렬합니다. 같은 날짜는 원래 순서를 유지합니다.
+    var noticeItems = (Array.isArray(notices.items) ? notices.items : []).slice().sort(function (a, b) {
+      var da = String((a && a.date) || "");
+      var db = String((b && b.date) || "");
+      return db.localeCompare(da);
+    });
     if (!noticeItems.length) {
       noticeList.innerHTML = '<p class="notice-empty">' + esc(notices.emptyText || "등록된 입시자료가 아직 없습니다.") + "</p>";
     } else {
@@ -1094,4 +1099,76 @@
       openReadModal(readTrigger.getAttribute("data-read"));
     }
   });
+
+  /* ───────────── 15. 합격 축하 · 정시·겨울방학 안내 팝업 ───────────── */
+  var eventPopup = $("eventPopup");
+  if (eventPopup) {
+    var popupHideKey = "minrakprime.eventPopup.hideDate";
+    var popupCloseBtn = $("eventPopupClose");
+    var popupHideBtn = $("eventPopupHideToday");
+    var popupDismissBtn = $("eventPopupDismiss");
+    var popupReopenBtn = $("eventPopupReopen");
+
+    // 오늘 날짜를 YYYY-MM-DD로 반환 (사용자 기기 시간대 기준)
+    var popupDateKey = function () {
+      var d = new Date();
+      var m = d.getMonth() + 1;
+      var day = d.getDate();
+      return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+    };
+    var popupReadHideDate = function () {
+      try { return window.localStorage.getItem(popupHideKey) || ""; }
+      catch (err) { return ""; }
+    };
+    var popupWriteHideDate = function (value) {
+      try {
+        if (value) window.localStorage.setItem(popupHideKey, value);
+        else window.localStorage.removeItem(popupHideKey);
+      } catch (err) { /* 저장이 막힌 환경에서도 팝업 자체는 동작합니다. */ }
+    };
+    var openEventPopup = function () {
+      if (typeof eventPopup.showModal === "function") {
+        if (!eventPopup.open) eventPopup.showModal();
+      } else {
+        eventPopup.setAttribute("open", "");
+      }
+      document.documentElement.classList.add("is-popup-open");
+    };
+    var closeEventPopup = function () {
+      if (typeof eventPopup.close === "function" && eventPopup.open) eventPopup.close();
+      else eventPopup.removeAttribute("open");
+      document.documentElement.classList.remove("is-popup-open");
+    };
+
+    if (popupCloseBtn) {
+      popupCloseBtn.innerHTML = icon("close");
+      popupCloseBtn.setAttribute("aria-label", "팝업 닫기");
+      popupCloseBtn.addEventListener("click", closeEventPopup);
+    }
+    if (popupDismissBtn) popupDismissBtn.addEventListener("click", closeEventPopup);
+    if (popupHideBtn) popupHideBtn.addEventListener("click", function () {
+      popupWriteHideDate(popupDateKey());
+      closeEventPopup();
+    });
+    eventPopup.addEventListener("close", function () {
+      document.documentElement.classList.remove("is-popup-open");
+    });
+    // 어두운 배경(바깥)을 누르면 닫기 / 안쪽 버튼 링크는 기본 이동을 살립니다.
+    eventPopup.addEventListener("click", function (e) {
+      if (e.target === eventPopup) { closeEventPopup(); return; }
+      var popupLink = e.target.closest("[data-popup-link]");
+      if (popupLink) closeEventPopup();
+    });
+    // '합격·공지 팝업 다시 보기' — 오늘 하루 숨김 기록을 지우고 팝업을 다시 엽니다.
+    if (popupReopenBtn) {
+      popupReopenBtn.addEventListener("click", function () {
+        popupWriteHideDate("");
+        openEventPopup();
+      });
+    }
+    // '오늘 하루 보지 않기'를 누른 날에는 뜨지 않습니다.
+    if (popupReadHideDate() !== popupDateKey()) {
+      window.setTimeout(openEventPopup, 250);
+    }
+  }
 })();
