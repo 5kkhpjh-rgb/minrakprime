@@ -1272,6 +1272,9 @@
     if (promoReduceMotion) {
       honorVideo.removeAttribute("loop");
       pauseHonorVideo();
+      // 자동 재생을 멈춘 경우에는 안내 문구도 실제 상태에 맞춥니다.
+      var honorSub = document.querySelector(".results-video-caption-sub");
+      if (honorSub) honorSub.textContent = "모션 최소화 설정으로 자동 재생을 멈춥니다";
     } else if ("IntersectionObserver" in window) {
       var honorObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
