@@ -2912,6 +2912,118 @@ window.SITE_DATA = {
         ],
       },
     ],
+    /* ─────────────────────────────────────────────────────────────
+       출판사별 변형문제 디렉터리 (2022 개정 · 서술형·객관식)
+       · 구조: tabs(과정 탭) → sections(과정 묶음) → books(출판사 항목)
+       · 각 항목은 publisher(출판사) + author(저자)로 표시합니다.
+       · study.items 에 아래처럼 publisher 필드를 넣으면 자동으로 연결됩니다.
+           { ..., publisher: "동아(이병민)" }   ← "출판사(저자)" 표기와 정확히 일치
+         연결된 글이 생기면 카드가 [바로 보기] 버튼으로 바뀌고, 누르면
+         해당 글이 읽기 모달로 열립니다(여러 편이면 첫 번째 글).
+       · 외부 주소로 바로 보내려면 항목에 url: "https://..." 를 넣습니다.
+       · 카탈로그 기준(2027-01-02): 중등 10종, 공통영어1·2 10종,
+         영어I·II 8종, 영어 독해와 작문 6종, 심화 영어 4종.
+       ───────────────────────────────────────────────────────────── */
+    publisherDirectory: {
+      eyebrow: "PUBLISHER WORKBOOKS · 2022 개정",
+      title: "출판사별 변형문제 (서술형·객관식 · 2022 개정)",
+      note: "학원 카페와 연동해 매일 1세트씩(객관식 변형 + 서술형 + 정답·한 줄 근거) 순차 업데이트됩니다.",
+      pendingLabel: "순차 오픈 예정",
+      openLabel: "바로 보기",
+      setUnit: "세트",
+      cafeLabel: "학원 카페 바로가기",
+      cafeUrl: "https://cafe.naver.com/gray97vrz",
+      tabs: [
+        {
+          id: "middle",
+          label: "중등 내신",
+          count: "10종",
+          hint: "중1·중2·중3 공통 10종 · 중3 자료는 순차 업데이트 예정입니다.",
+          sections: [
+            { books: [
+              { publisher: "NE능률", author: "김기택" },
+              { publisher: "YBM", author: "김은형" },
+              { publisher: "YBM", author: "박준언" },
+              { publisher: "동아", author: "윤정미" },
+              { publisher: "동아", author: "이병민" },
+              { publisher: "미래엔", author: "문영인" },
+              { publisher: "비상", author: "황종배" },
+              { publisher: "지학사", author: "송미정" },
+              { publisher: "천재", author: "소영순" },
+              { publisher: "천재", author: "이상기" },
+            ] },
+          ],
+        },
+        {
+          id: "common",
+          label: "고등 공통영어1·2",
+          count: "10종",
+          hint: "공통영어1 · 공통영어2 각 동일한 10종입니다.",
+          sections: [
+            { books: [
+              { publisher: "NE능률", author: "민병천" },
+              { publisher: "NE능률", author: "오선영" },
+              { publisher: "YBM", author: "김은형" },
+              { publisher: "YBM", author: "박준언" },
+              { publisher: "동아", author: "이병민" },
+              { publisher: "미래엔", author: "김성연" },
+              { publisher: "비상", author: "홍민표" },
+              { publisher: "지학사", author: "신상근" },
+              { publisher: "천재", author: "강상구" },
+              { publisher: "천재", author: "조수경" },
+            ] },
+          ],
+        },
+        {
+          id: "english",
+          label: "고등 영어I·II",
+          count: "8종",
+          hint: "영어I · 영어II 각 동일한 8종입니다.",
+          sections: [
+            { books: [
+              { publisher: "NE능률", author: "오선영" },
+              { publisher: "YBM", author: "박준언" },
+              { publisher: "동아", author: "박용예" },
+              { publisher: "미래엔", author: "김성연" },
+              { publisher: "비상", author: "홍민표" },
+              { publisher: "지학사", author: "신상근" },
+              { publisher: "천재", author: "강상구" },
+              { publisher: "천재", author: "조수경" },
+            ] },
+          ],
+        },
+        {
+          id: "reading-deep",
+          label: "독해와 작문 · 심화",
+          count: "10종",
+          hint: "영어 독해와 작문 6종 · 심화 영어 4종 (2027년 제공 과정)",
+          sections: [
+            {
+              label: "영어 독해와 작문",
+              count: "6종",
+              books: [
+                { publisher: "NE능률", author: "민병천" },
+                { publisher: "YBM", author: "김은형" },
+                { publisher: "동아", author: "이병민" },
+                { publisher: "미래엔", author: "김대진" },
+                { publisher: "비상", author: "황종배" },
+                { publisher: "천재", author: "윤성호" },
+              ],
+            },
+            {
+              label: "심화 영어",
+              count: "4종",
+              books: [
+                { publisher: "NE능률", author: "안병규" },
+                { publisher: "YBM", author: "김명희" },
+                { publisher: "이젠교육", author: "이석재" },
+                { publisher: "천재", author: "신정아" },
+              ],
+            },
+          ],
+        },
+      ],
+    },
     cafeCta: {
       text: "더 많은 기출·최신 자료는 민락프라임 공식 카페에서 확인하세요.",
       label: "민락프라임 공식 카페 바로가기",

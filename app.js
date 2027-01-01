@@ -711,6 +711,98 @@
       '<div class="study-cta-actions">' + ctaButtons + "</div>";
   }
 
+  /* ───────────── 5-2-1. 출판사별 변형문제 디렉터리 (2022 개정) ───────────── */
+  var pubdir = study.publisherDirectory || {};
+  var pubdirTabsEl = $("pubdirTabs");
+  var pubdirPanelEl = $("pubdirPanels");
+  var pubdirHintEl = $("pubdirHint");
+  var pubdirFootEl = $("pubdirFoot");
+  setText("pubdirEyebrow", pubdir.eyebrow);
+  setText("pubdirTitle", pubdir.title);
+  setText("pubdirNote", pubdir.note);
+
+  var pubdirTabs = Array.isArray(pubdir.tabs) ? pubdir.tabs : [];
+  var pubdirState = { tab: pubdirTabs.length ? pubdirTabs[0].id : "" };
+
+  // "출판사(저자)" 표기 키 — study.items 의 publisher 필드와 정확히 일치하면 연결됩니다.
+  function pubdirKey(b) {
+    var pub = String((b && b.publisher) || "").trim();
+    var author = String((b && b.author) || "").trim();
+    return author ? pub + "(" + author + ")" : pub;
+  }
+
+  function pubdirMatches(key) {
+    return studyItems.filter(function (it) {
+      return it && it.publisher && String(it.publisher).trim() === key;
+    });
+  }
+
+  function renderPubdirTabs() {
+    if (!pubdirTabsEl) return;
+    pubdirTabsEl.innerHTML = pubdirTabs.map(function (t) {
+      var active = t.id === pubdirState.tab;
+      return '<button class="pubdir-tab' + (active ? " is-active" : "") + '" type="button" role="tab" id="pubdir-tab-' + esc(t.id) + '" aria-selected="' + (active ? "true" : "false") + '" aria-controls="pubdirPanels" data-pubdir-tab="' + esc(t.id) + '">' +
+        "<span>" + esc(t.label) + "</span>" +
+        (t.count ? '<span class="pubdir-tab-count">(' + esc(t.count) + ")</span>" : "") +
+        "</button>";
+    }).join("");
+  }
+
+  function renderPubdirPanel() {
+    if (!pubdirPanelEl) return;
+    var tab = null;
+    pubdirTabs.forEach(function (t) { if (t.id === pubdirState.tab) tab = t; });
+    if (!tab) {
+      pubdirPanelEl.innerHTML = "";
+      return;
+    }
+    var sections = Array.isArray(tab.sections) ? tab.sections : [];
+    pubdirPanelEl.innerHTML = sections.map(function (sec) {
+      var books = Array.isArray(sec.books) ? sec.books : [];
+      var cards = books.map(function (b) {
+        var key = pubdirKey(b);
+        var href = b.url || "";
+        var linked = href ? [] : pubdirMatches(key);
+        var isOpen = !!href || linked.length > 0;
+        var statusText = isOpen ? (pubdir.openLabel || "바로 보기") : (pubdir.pendingLabel || "순차 오픈 예정");
+        var inner = '<span class="pubdir-card-name">' + esc(b.publisher) + "</span>" +
+          (b.author ? '<span class="pubdir-card-author">(' + esc(b.author) + ")</span>" : "") +
+          '<span class="pubdir-card-status">' + esc(statusText) + (isOpen ? icon("arrow") : "") + "</span>" +
+          (linked.length > 1 ? '<span class="pubdir-card-sets">' + linked.length + esc(pubdir.setUnit || "세트") + "</span>" : "");
+        if (href) {
+          return '<a class="pubdir-card is-open" href="' + esc(href) + '"' + linkAttrs(href) + ">" + inner + "</a>";
+        }
+        if (linked.length) {
+          return '<button class="pubdir-card is-open" type="button" data-read="' + esc(linked[0].id) + '" aria-haspopup="dialog">' + inner + "</button>";
+        }
+        return '<div class="pubdir-card is-pending">' + inner + "</div>";
+      }).join("");
+      var head = sec.label ? '<div class="pubdir-sec-head"><h4 class="pubdir-sec-title">' + esc(sec.label) + "</h4>" + (sec.count ? '<span class="pubdir-sec-count">' + esc(sec.count) + "</span>" : "") + "</div>" : "";
+      return '<div class="pubdir-sec">' + head + '<div class="pubdir-cards">' + cards + "</div></div>";
+    }).join("");
+    pubdirPanelEl.setAttribute("aria-labelledby", "pubdir-tab-" + tab.id);
+    if (pubdirHintEl) pubdirHintEl.textContent = tab.hint || "";
+  }
+
+  if (pubdirFootEl && pubdir.cafeUrl) {
+    pubdirFootEl.innerHTML = '<a class="btn btn-gold btn-md" href="' + esc(pubdir.cafeUrl) + '"' + linkAttrs(pubdir.cafeUrl) + ">" + icon("cafe") + "<span>" + esc(pubdir.cafeLabel || "학원 카페 바로가기") + "</span>" + icon("arrow") + "</a>";
+  }
+  if (pubdirTabsEl) {
+    pubdirTabsEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-pubdir-tab]");
+      if (!btn) return;
+      var id = btn.getAttribute("data-pubdir-tab");
+      var exists = false;
+      pubdirTabs.forEach(function (t) { if (t.id === id) exists = true; });
+      if (!exists) return;
+      pubdirState.tab = id;
+      renderPubdirTabs();
+      renderPubdirPanel();
+    });
+  }
+  renderPubdirTabs();
+  renderPubdirPanel();
+
   /* ───────────── 5-3. 학부모님 자유토론장 (카페 · 외부 소통판) ───────────── */
   var forum = D.forum || {};
   setText("forumEyebrow", forum.eyebrow);
