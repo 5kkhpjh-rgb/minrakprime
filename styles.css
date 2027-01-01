@@ -2236,3 +2236,319 @@ dialog.event-popup::backdrop { background: rgba(6, 12, 24, .35); }
 @media (prefers-reduced-motion: reduce) {
   .event-popup-panel { animation: none; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   홍보 영상 — 히어로 맨 위 배너 · 소리 켜는 모달 · 명예의 전당 무음 영상
+   2027-01-01 추가 (영상: assets/video/minrakprime-promo-9x16.mp4)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* 히어로 그리드: 배너가 한 줄을 다 쓰므로 줄 사이 간격만 줄입니다. */
+.hero-inner { row-gap: 26px; }
+
+/* ── ① 히어로 맨 위 홍보 영상 배너 (누르면 모달로 열림) ── */
+.hero-video-banner {
+  grid-column: 1 / -1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(232, 199, 122, .62);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 200% at 0% 50%, rgba(212, 168, 67, .24), transparent 52%),
+    linear-gradient(100deg, rgba(24, 44, 80, .94) 0%, rgba(15, 29, 54, .88) 58%, rgba(10, 21, 40, .88) 100%);
+  box-shadow: 0 16px 36px rgba(4, 10, 22, .46), inset 0 1px 0 rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--on-dark);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color .2s, box-shadow .2s, transform .18s;
+}
+/* 호버·포커스 때 지나가는 골드 빛줄기 */
+.hero-video-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 46%;
+  background: linear-gradient(110deg, transparent 18%, rgba(255, 240, 196, .22) 48%, transparent 78%);
+  transform: translateX(-130%);
+  transition: transform .8s ease;
+  pointer-events: none;
+}
+.hero-video-banner:hover,
+.hero-video-banner:focus-visible {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+  box-shadow: 0 20px 44px rgba(4, 10, 22, .5), 0 0 0 1px rgba(212, 168, 67, .3), 0 0 46px rgba(212, 168, 67, .18), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+.hero-video-banner:hover::after,
+.hero-video-banner:focus-visible::after { transform: translateX(240%); }
+.hero-video-banner-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #F2D98E 0%, #DFB454 48%, #C9982F 100%);
+  color: var(--navy-deep);
+  box-shadow: 0 0 0 4px rgba(212, 168, 67, .18), inset 0 1px 0 rgba(255, 255, 255, .6), 0 6px 14px rgba(4, 10, 22, .35);
+}
+.hero-video-banner-icon .icon { width: 22px; height: 22px; margin-left: 2px; }
+.hero-video-banner-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.hero-video-banner-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.32;
+  letter-spacing: -.01em;
+  color: var(--white);
+}
+.hero-video-banner-sub { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--gold-soft); }
+.hero-video-banner-cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #F2D98E 0%, #DFB454 46%, #C9982F 100%);
+  color: var(--navy-deep);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 6px 14px rgba(212, 168, 67, .22);
+}
+
+/* ── ② 홍보 영상 모달 (소리 켜진 상태로 재생) ── */
+html.is-promo-open { overflow: hidden; }
+dialog.promo-modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  background: rgba(6, 12, 24, .72);
+  color: var(--on-dark);
+  overflow: hidden;
+}
+dialog.promo-modal[open] { display: flex; align-items: center; justify-content: center; }
+dialog.promo-modal::backdrop { background: rgba(6, 12, 24, .45); }
+
+.promo-modal-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(430px, 100%);
+  max-height: 100%;
+  border-radius: 22px;
+  border: 1.5px solid var(--gold);
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(212, 168, 67, .28), transparent 55%),
+    linear-gradient(160deg, #1A2F55 0%, #0F1D36 58%, #0A1528 100%);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, .55), 0 0 0 1px rgba(212, 168, 67, .22);
+  overflow: hidden;
+  animation: eventPopupIn .26s ease-out both;
+}
+.promo-modal-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 13px 12px 20px;
+  border-bottom: 1px solid rgba(212, 168, 67, .35);
+}
+.promo-modal-eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--gold-soft); }
+.promo-modal-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  color: var(--white);
+}
+.promo-modal-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(212, 168, 67, .6);
+  border-radius: 50%;
+  background: rgba(10, 21, 40, .6);
+  color: var(--gold-soft);
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.promo-modal-close .icon { width: 18px; height: 18px; }
+.promo-modal-close:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
+.promo-modal-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px 8px;
+  background: #060C18;
+}
+.promo-modal-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100vh - 176px);
+  max-height: calc(100dvh - 176px);
+  aspect-ratio: 9 / 16;
+  border-radius: 10px;
+  background: #000;
+}
+.promo-modal-note {
+  flex: none;
+  padding: 10px 16px 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--on-dark-muted);
+  word-break: keep-all;
+}
+
+/* ── ③ 명예의 전당 — 합격 보드 옆 무음 자동 재생 영상 ── */
+.results-board-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+.results-video {
+  position: sticky;
+  top: calc(var(--header-h) + 18px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 12px 14px;
+  border: 1px solid rgba(212, 168, 67, .6);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(212, 168, 67, .18), transparent 60%),
+    linear-gradient(180deg, #16294A 0%, #0F1D36 62%, #0A1528 100%);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, .08);
+  color: var(--on-dark);
+}
+.results-video-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  border: 1px solid rgba(232, 199, 122, .45);
+  border-radius: 14px;
+  background: #060C18;
+}
+.results-video-el {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #060C18;
+}
+.results-video-mute {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px 4px 7px;
+  border: 1px solid rgba(232, 199, 122, .5);
+  border-radius: 999px;
+  background: rgba(6, 12, 24, .76);
+  color: var(--gold-soft);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: .02em;
+  pointer-events: none;
+}
+.results-video-mute .icon { width: 14px; height: 14px; }
+.results-video-caption { display: flex; flex-direction: column; gap: 1px; padding: 0 4px; text-align: center; }
+.results-video-caption-main {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+  color: var(--white);
+}
+.results-video-caption-sub { font-size: 12px; font-weight: 600; line-height: 1.45; color: var(--on-dark-muted); }
+.results-video-sound {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 4px;
+  padding: 9px 12px;
+  border: 1px solid rgba(212, 168, 67, .6);
+  border-radius: 999px;
+  background: rgba(212, 168, 67, .1);
+  color: var(--gold-soft);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.results-video-sound .icon { width: 15px; height: 15px; }
+.results-video-sound:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
+
+/* ── 홍보 영상 반응형 ── */
+@media (max-width: 1100px) {
+  .hero-inner { row-gap: 22px; }
+  .results-board-layout { grid-template-columns: minmax(0, 1fr) 250px; gap: 20px; }
+}
+@media (max-width: 960px) {
+  .results-board-layout { grid-template-columns: minmax(0, 1fr) 230px; gap: 18px; }
+  .results-video { padding: 10px 10px 12px; gap: 8px; }
+  .results-video-caption-main { font-size: 14.5px; }
+}
+@media (max-width: 720px) {
+  .hero-video-banner { gap: 11px; padding: 10px 12px; border-radius: 16px; }
+  .hero-video-banner-icon { width: 40px; height: 40px; }
+  .hero-video-banner-icon .icon { width: 19px; height: 19px; }
+  .hero-video-banner-title { font-size: 16.5px; }
+  .hero-video-banner-sub { font-size: 12px; }
+  .hero-video-banner-cta { padding: 9px 13px; font-size: 13px; }
+
+  .results-board-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .results-video { position: static; width: min(290px, 100%); margin: 0 auto; padding: 12px 12px 14px; gap: 10px; }
+  .results-video-caption-main { font-size: 15.5px; }
+
+  dialog.promo-modal { padding: 12px; }
+  .promo-modal-panel { width: min(400px, 100%); border-radius: 20px; }
+  .promo-modal-head { padding: 11px 11px 10px 16px; }
+  .promo-modal-title { font-size: 19px; }
+  .promo-modal-stage { padding: 10px 12px 6px; }
+  .promo-modal-video { max-height: calc(100vh - 162px); max-height: calc(100dvh - 162px); }
+  .promo-modal-note { padding: 9px 12px 11px; font-size: 12px; }
+}
+@media (max-width: 520px) {
+  .hero-video-banner { flex-wrap: wrap; }
+  .hero-video-banner-cta { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-video-banner,
+  .hero-video-banner::after { transition: none; }
+  .promo-modal-panel { animation: none; }
+}

@@ -67,6 +67,16 @@
     <section class="hero" id="top" aria-labelledby="heroTitle">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="container hero-inner">
+        <!-- 히어로 맨 위 홍보 영상 배너 — 누르면 소리 켜진 모달 팝업으로 재생 -->
+        <button class="hero-video-banner" id="heroVideoBanner" type="button" aria-haspopup="dialog" aria-controls="promoModal">
+          <span class="hero-video-banner-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" focusable="false"><path d="M8.6 6.1l9.6 5.9-9.6 5.9z" fill="currentColor"/></svg></span>
+          <span class="hero-video-banner-text">
+            <span class="hero-video-banner-title">민락프라임 홍보 영상</span>
+            <span class="hero-video-banner-sub">합격의 순간을 42초에 담았습니다 · 소리 켜고 보기</span>
+          </span>
+          <span class="hero-video-banner-cta">영상 보기</span>
+        </button>
+
         <div class="hero-copy">
           <p class="eyebrow eyebrow-gold" id="heroEyebrow"></p>
           <h1 class="hero-title" id="heroTitle">
@@ -105,13 +115,25 @@
         <!-- 내신·수능 핵심 문구 (2열 포인트 카드) -->
         <div class="results-phrases" id="resultsPhrases"></div>
 
-        <!-- ① 년도별 합격 대학 · 학과 명단 보드 -->
+        <!-- ① 년도별 합격 대학 · 학과 명단 보드 + 홍보 영상(소리 없이 자동 재생) -->
         <div class="results-board-wrap">
           <header class="results-subhead">
             <h3 class="results-subtitle" id="resultsBoardTitle"></h3>
             <p class="results-subnote" id="resultsBoardNote"></p>
           </header>
-          <div class="results-board" id="resultsBoard"></div>
+          <div class="results-board-layout">
+            <div class="results-board" id="resultsBoard"></div>
+            <aside class="results-video" aria-labelledby="resultsVideoCaption">
+              <div class="results-video-frame">
+                <video class="results-video-el" id="resultsVideo" muted loop playsinline preload="none" poster="images/promo-poster.jpg" aria-label="민락프라임 합격 이야기 42초 영상, 소리 없이 재생됩니다">
+                  <source src="assets/video/minrakprime-promo-9x16.mp4" type="video/mp4">
+                </video>
+                <span class="results-video-mute" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15.5 9.5l4.5 5M20 9.5l-4.5 5"/></svg>무음</span>
+              </div>
+              <p class="results-video-caption" id="resultsVideoCaption"><span class="results-video-caption-main">민락프라임 합격 이야기 42초</span><span class="results-video-caption-sub">소리 없이 재생됩니다</span></p>
+              <button class="results-video-sound" id="resultsVideoSound" type="button" aria-haspopup="dialog" aria-controls="promoModal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 7a7.4 7.4 0 0 1 0 10"/></svg>소리 켜고 보기</button>
+            </aside>
+          </div>
         </div>
 
         <!-- ② 가림 처리된 합격증 갤러리 (39장) -->
@@ -376,6 +398,26 @@
         <button class="event-popup-hide" id="eventPopupHideToday" type="button">오늘 하루 보지 않기</button>
         <button class="event-popup-dismiss" id="eventPopupDismiss" type="button">닫기</button>
       </footer>
+    </article>
+  </dialog>
+
+  <!-- 홍보 영상 모달 — 배너를 누르면 소리 켜진 상태로 세로 영상 재생 -->
+  <dialog class="promo-modal" id="promoModal" aria-labelledby="promoModalTitle" aria-describedby="promoModalNote">
+    <article class="promo-modal-panel">
+      <header class="promo-modal-head">
+        <div>
+          <p class="promo-modal-eyebrow">민락프라임 홍보 영상</p>
+          <h2 class="promo-modal-title" id="promoModalTitle">합격 이야기 42초</h2>
+        </div>
+        <button class="promo-modal-close" id="promoModalClose" type="button" aria-label="영상 닫기"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </header>
+      <div class="promo-modal-stage">
+        <video class="promo-modal-video" id="promoModalVideo" controls playsinline preload="none" poster="images/promo-poster.jpg">
+          <source src="assets/video/minrakprime-promo-9x16.mp4" type="video/mp4">
+          이 브라우저에서는 영상을 재생할 수 없습니다. <a href="assets/video/minrakprime-promo-9x16.mp4">영상 파일 내려받기</a>
+        </video>
+      </div>
+      <p class="promo-modal-note" id="promoModalNote">소리와 함께 재생됩니다 · 닫거나 바깥을 누르면 정지합니다</p>
     </article>
   </dialog>
 

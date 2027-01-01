@@ -1127,6 +1127,8 @@
       } catch (err) { /* 저장이 막힌 환경에서도 팝업 자체는 동작합니다. */ }
     };
     var openEventPopup = function () {
+      // 홍보 영상 모달이 열려 있으면 두 팝업이 겹치지 않도록 열지 않습니다.
+      if (promoModal && promoModal.open) return;
       if (typeof eventPopup.showModal === "function") {
         if (!eventPopup.open) eventPopup.showModal();
       } else {
@@ -1168,7 +1170,124 @@
     }
     // '오늘 하루 보지 않기'를 누른 날에는 뜨지 않습니다.
     if (popupReadHideDate() !== popupDateKey()) {
-      window.setTimeout(openEventPopup, 250);
+      window.setTimeout(function () {
+        if (promoModal && promoModal.open) return;
+        openEventPopup();
+      }, 250);
+    }
+  }
+
+  /* ───────────── 16. 홍보 영상 — 히어로 배너 · 소리 켜는 모달 · 명예의 전당 무음 영상 ───────────── */
+  var promoModal = $("promoModal");
+  var promoModalVideo = $("promoModalVideo");
+  var promoBanner = $("heroVideoBanner");
+  var promoCloseBtn = $("promoModalClose");
+  var honorVideo = $("resultsVideo");
+  var honorSoundBtn = $("resultsVideoSound");
+  var promoReduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var honorInView = false;
+  var honorPausedByPromo = false;
+
+  function stopPromoVideo() {
+    if (!promoModalVideo) return;
+    try { promoModalVideo.pause(); } catch (err) { /* 이미 멈췄으면 그대로 둡니다. */ }
+    try { promoModalVideo.currentTime = 0; } catch (err) { /* 메타데이터 전이면 건너뜁니다. */ }
+  }
+
+  function playHonorVideo() {
+    if (!honorVideo || promoReduceMotion) return;
+    var p = honorVideo.play();
+    if (p && typeof p.catch === "function") p.catch(function () { /* 자동 재생이 막히면 포스터만 보입니다. */ });
+  }
+
+  function pauseHonorVideo() {
+    if (!honorVideo) return;
+    try { honorVideo.pause(); } catch (err) { /* 재생 전이면 그대로 둡니다. */ }
+  }
+
+  function openPromoModal() {
+    if (!promoModal || !promoModalVideo) return;
+    // 합격 축하 팝업과 동시에 뜨지 않도록, 열려 있으면 먼저 닫습니다.
+    if (eventPopup && eventPopup.open) {
+      if (typeof eventPopup.close === "function") eventPopup.close();
+      else eventPopup.removeAttribute("open");
+      document.documentElement.classList.remove("is-popup-open");
+    }
+    if (honorVideo && !honorVideo.paused) {
+      honorPausedByPromo = true;
+      pauseHonorVideo();
+    }
+    if (typeof promoModal.showModal === "function") {
+      if (!promoModal.open) promoModal.showModal();
+    } else {
+      promoModal.setAttribute("open", "");
+    }
+    document.documentElement.classList.add("is-promo-open");
+    // 누른 사람의 동작으로 여는 창이므로 소리를 켠 채 처음부터 재생합니다.
+    try {
+      promoModalVideo.muted = false;
+      promoModalVideo.volume = 1;
+      promoModalVideo.currentTime = 0;
+    } catch (err) { /* 현재 위치를 못 옮기면 처음부터 재생됩니다. */ }
+    var p = promoModalVideo.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(function () {
+        // 소리 있는 재생이 막힌 브라우저에서는 음소거로라도 재생하고, 소리는 사용자가 켭니다.
+        promoModalVideo.muted = true;
+        var p2 = promoModalVideo.play();
+        if (p2 && typeof p2.catch === "function") p2.catch(function () { /* 재생 불가 환경이면 포스터만 보입니다. */ });
+      });
+    }
+  }
+
+  function closePromoModal() {
+    if (!promoModal) return;
+    stopPromoVideo();
+    if (typeof promoModal.close === "function" && promoModal.open) promoModal.close();
+    else promoModal.removeAttribute("open");
+    document.documentElement.classList.remove("is-promo-open");
+  }
+
+  if (promoModal) {
+    // 닫기 버튼 · 배경 클릭 · ESC 모두 여기로 모여 영상을 멈춥니다.
+    promoModal.addEventListener("close", function () {
+      document.documentElement.classList.remove("is-promo-open");
+      stopPromoVideo();
+      if (honorPausedByPromo) {
+        honorPausedByPromo = false;
+        if (honorInView) playHonorVideo();
+      }
+    });
+    promoModal.addEventListener("cancel", stopPromoVideo);
+    promoModal.addEventListener("click", function (e) {
+      if (e.target === promoModal) closePromoModal();
+    });
+  }
+  if (promoCloseBtn) promoCloseBtn.addEventListener("click", closePromoModal);
+  if (promoBanner) promoBanner.addEventListener("click", openPromoModal);
+  if (honorSoundBtn) honorSoundBtn.addEventListener("click", openPromoModal);
+
+  // 명예의 전당 영상: 화면에 들어올 때 소리 없이 재생, 벗어나면 멈춤 (첫 로딩에는 내려받지 않음)
+  if (honorVideo) {
+    if (promoReduceMotion) {
+      honorVideo.removeAttribute("loop");
+      pauseHonorVideo();
+    } else if ("IntersectionObserver" in window) {
+      var honorObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          honorInView = entry.isIntersecting;
+          if (entry.isIntersecting) {
+            if (!(promoModal && promoModal.open)) playHonorVideo();
+          } else {
+            honorPausedByPromo = false;
+            pauseHonorVideo();
+          }
+        });
+      }, { rootMargin: "160px 0px", threshold: 0.25 });
+      honorObserver.observe(honorVideo);
+    } else {
+      honorInView = true;
+      playHonorVideo();
     }
   }
 })();
