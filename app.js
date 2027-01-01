@@ -731,9 +731,13 @@
     return author ? pub + "(" + author + ")" : pub;
   }
 
-  function pubdirMatches(key) {
+  // publisherTab(선택): 같은 출판사(저자) 이름이 여러 과정 탭에 있을 때(예: 천재(조수경) → 공통영어1·2 / 영어I·II)
+  // 항목이 연결될 탭 id를 지정합니다. publisherTab이 없는 기존 항목은 모든 탭에서 publisher만으로 연결됩니다.
+  function pubdirMatches(key, tabId) {
     return studyItems.filter(function (it) {
-      return it && it.publisher && String(it.publisher).trim() === key;
+      if (!(it && it.publisher && String(it.publisher).trim() === key)) return false;
+      if (it.publisherTab && tabId && String(it.publisherTab) !== tabId) return false;
+      return true;
     });
   }
 
@@ -762,7 +766,7 @@
       var cards = books.map(function (b) {
         var key = pubdirKey(b);
         var href = b.url || "";
-        var linked = href ? [] : pubdirMatches(key);
+        var linked = href ? [] : pubdirMatches(key, tab.id);
         var isOpen = !!href || linked.length > 0;
         var statusText = isOpen ? (pubdir.openLabel || "바로 보기") : (pubdir.pendingLabel || "순차 오픈 예정");
         var inner = '<span class="pubdir-card-name">' + esc(b.publisher) + "</span>" +
