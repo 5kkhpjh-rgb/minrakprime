@@ -36,13 +36,16 @@ window.SITE_DATA = {
   /* ─────────────────────────────────────────────────────────────
      2. 상단 고정 메뉴
      · href 는 아래 섹션 id 와 연결됩니다. (#results, #program, #notices, #study, #channels, #location)
+     · 과정 안내 카드로 바로 가는 메뉴(#program-middle · #program-high)는 그 카드로 스크롤하며,
+       해당 카드에 골드 테두리 강조 표시가 켜집니다.
      · 메뉴 이름이나 순서를 바꾸고 싶으면 links 안의 항목을 고치거나 옮기세요.
      ───────────────────────────────────────────────────────────── */
   nav: {
     links: [
       { label: "명예의 전당", href: "#results" },                  // 년도별 합격 명단 + 합격증 갤러리
-      { label: "초등부", href: "#study", filter: "elementary" }, // 학습방으로 이동 + 초등부 탭 자동 선택
-      { label: "중·고등부", href: "#program" },                  // 과정 안내(고등부·중등부)로 이동
+      { label: "초등 4·5·6", href: "#study", filter: "elementary" }, // 학습방으로 이동 + 초등부 탭 자동 선택
+      { label: "중등부", href: "#program-middle" },               // 과정 안내의 중등부 카드로 이동
+      { label: "고등부", href: "#program-high" },                 // 과정 안내의 고등부 카드로 이동
       { label: "최신 소식", href: "#notices" },
       { label: "학습방", href: "#study" },
     ],

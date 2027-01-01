@@ -241,6 +241,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   transition: color .2s, background-color .2s;
 }
 .nav-link:hover { color: var(--gold-soft); background: rgba(255, 255, 255, .07); }
+/* 지금 보고 있는 메뉴 표시 (상단·모바일 공통) */
+.nav-link.is-active { color: var(--gold-soft); background: rgba(212, 168, 67, .16); }
 
 .header-actions { display: flex; align-items: center; gap: 10px; flex: none; }
 .header-call .icon { width: 16px; height: 16px; }
@@ -295,6 +297,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   color: var(--on-dark);
 }
 .mobile-nav-list .nav-link:hover { background: transparent; color: var(--gold-soft); }
+.mobile-nav-list .nav-link.is-active { color: var(--gold-soft); background: rgba(212, 168, 67, .14); box-shadow: inset 3px 0 0 var(--gold); }
 .mobile-menu-call { margin-top: 18px; padding: 15px 20px; font-size: 16px; }
 
 /* ───────────── 히어로 ───────────── */
@@ -587,8 +590,14 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   background: var(--ivory);
   box-shadow: var(--shadow-sm);
   transition: box-shadow .2s, border-color .2s;
+  scroll-margin-top: calc(var(--header-h) + 18px);
 }
 .program-card:hover { border-color: rgba(212, 168, 67, .6); box-shadow: var(--shadow-md); }
+/* 상단 메뉴에서 중등부·고등부를 눌러 찾아온 카드 강조 */
+.program-card.is-target {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 168, 67, .5), var(--shadow-md);
+}
 
 .program-media {
   position: relative;

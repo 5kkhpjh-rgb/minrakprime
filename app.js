@@ -87,7 +87,7 @@
   }
 
   /* 상단·모바일 메뉴
-     · filter 가 있는 메뉴(예: 초등부)는 누르면 자료실의 해당 학부 탭을 자동으로 켭니다. */
+     · filter 가 있는 메뉴(예: 초등 4·5·6)는 누르면 자료실의 해당 학부 탭을 자동으로 켭니다. */
   var navLinks = (D.nav && D.nav.links) || [];
   var navHtml = navLinks.map(function (l) {
     return '<li><a class="nav-link" href="' + esc(l.href) + '"' + (l.filter ? ' data-nav-filter="' + esc(l.filter) + '"' : "") + ">" + esc(l.label) + "</a></li>";
@@ -455,7 +455,8 @@
     programGrid.innerHTML = programs.items.map(function (p) {
       if (p.flyer) flyers[p.id] = p.flyer;
       var flyerBtn = programs.flyerButtonLabel || "전단지 크게 보기";
-      return '<article class="program-card">' +
+      // 카드마다 id(program-high · program-middle · program-strategy2028)를 붙여 상단 메뉴가 그 카드로 바로 이동합니다.
+      return '<article class="program-card" id="program-' + esc(p.id) + '">' +
         '<button class="program-media" type="button" data-flyer="' + esc(p.id) + '" aria-label="' + esc(p.title) + " " + esc(flyerBtn) + '">' +
           (p.flyer ? '<img src="' + esc(p.flyer.src) + '" alt="' + esc(p.flyer.alt) + '" loading="lazy">' : "") +
         "</button>" +
@@ -881,6 +882,61 @@
     });
   }
 
+  /* ───────────── 9-2. 메뉴 활성 표시 · 과정 안내 카드 선택 표시 ─────────────
+     · 상단·모바일 메뉴에서 누른 항목을 is-active 로 표시합니다.
+     · 초등 4·5·6(#study + 초등부 탭)과 학습방(#study)은 주소가 같아 필터까지 함께 구분합니다.
+     · 과정 안내 카드(#program-middle · #program-high)로 가는 메뉴는 그 카드에 is-target 을 켭니다. */
+  var navAnchors = document.querySelectorAll(".nav-link[href^='#']");
+  var programCards = document.querySelectorAll(".program-card[id]");
+
+  function navAnchorKey(a) {
+    var href = a.getAttribute("href") || "";
+    var filter = a.getAttribute("data-nav-filter");
+    return filter ? href + "|" + filter : href;
+  }
+
+  function markNavKey(key) {
+    Array.prototype.forEach.call(navAnchors, function (a) {
+      var on = !!key && navAnchorKey(a) === key;
+      a.classList.toggle("is-active", on);
+      if (on) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  function markProgramTarget(hash) {
+    Array.prototype.forEach.call(programCards, function (card) {
+      card.classList.toggle("is-target", !!hash && "#" + card.id === hash);
+    });
+  }
+
+  function navKeyFromHash(hash) {
+    if (!hash || hash === "#") return "";
+    if (hash === "#study" && studyState && studyState.group === "elementary") return "#study|elementary";
+    return hash;
+  }
+
+  function syncNavFromHash() {
+    markNavKey(navKeyFromHash(window.location.hash));
+    markProgramTarget(window.location.hash);
+  }
+
+  window.addEventListener("hashchange", syncNavFromHash);
+  syncNavFromHash();
+  // 주소 끝에 #program-middle · #program-high 를 달고 바로 들어온 경우에도 그 카드 자리로 맞춥니다.(카드는 이 스크립트가 그리므로 여기서 한 번 더)
+  if (window.location.hash.indexOf("#program-") === 0) {
+    var deepCard = document.getElementById(window.location.hash.slice(1));
+    if (deepCard) deepCard.scrollIntoView({ behavior: "auto", block: "start" });
+    // 글꼴·이미지가 다 올라와 높이가 바뀐 뒤에도 한 번 더 자리를 맞춥니다.
+    window.addEventListener("load", function () {
+      if (window.location.hash.indexOf("#program-") !== 0) return;
+      var loadedCard = document.getElementById(window.location.hash.slice(1));
+      if (!loadedCard) return;
+      try { loadedCard.scrollIntoView({ behavior: "instant", block: "start" }); }
+      catch (err) { loadedCard.scrollIntoView(true); }
+    });
+  }
+
   /* ───────────── 10. 상단 헤더 스크롤 상태 ───────────── */
   var header = $("siteHeader");
   function onScroll() {
@@ -1086,12 +1142,41 @@
   }
   if (readModalClose) readModalClose.addEventListener("click", closeReadModal);
 
-  // 카드 클릭 → 읽기 모달 / 상단 메뉴의 필터 지정 링크(초등부 등) 처리
+  // 카드 클릭 → 읽기 모달 / 상단 메뉴의 필터 지정 링크(초등 4·5·6 등)·과정 안내 카드 링크 처리
   document.addEventListener("click", function (e) {
     var navFilterLink = e.target.closest("[data-nav-filter]");
     if (navFilterLink) {
       applyStudyFilter(navFilterLink.getAttribute("data-nav-filter"));
       // 기본 앵커 이동(#study 등)은 그대로 진행됩니다.
+    }
+    var navAnchor = e.target.closest(".nav-link[href^='#']");
+    if (navAnchor) {
+      var navHash = navAnchor.getAttribute("href");
+      markNavKey(navAnchorKey(navAnchor));
+      markProgramTarget(navHash);
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // 과정 안내 카드(중등부 · 고등부)로 가는 메뉴는 카드를 화면 위쪽에 맞춰 내린 뒤 강조합니다.
+      // (앵커를 다시 눌렀을 때 브라우저가 그냥 넘기는 것을 막고 언제나 같은 자리로 데려갑니다.)
+      if (navHash.indexOf("#program-") === 0) {
+        var targetCard = document.getElementById(navHash.slice(1));
+        if (targetCard) {
+          e.preventDefault();
+          if (window.history && window.history.pushState) {
+            try { window.history.pushState(null, "", navHash); }
+            catch (err) { window.location.hash = navHash; }
+          } else {
+            window.location.hash = navHash;
+          }
+          targetCard.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        }
+      } else if (window.location.hash === navHash) {
+        // 같은 주소(#study 등)를 다시 누를 때도 브라우저가 넘기는 대신 그 자리로 다시 데려갑니다.
+        var sameTarget = document.getElementById(navHash.slice(1));
+        if (sameTarget) {
+          e.preventDefault();
+          sameTarget.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        }
+      }
     }
     var readTrigger = e.target.closest("[data-read]");
     if (readTrigger) {
