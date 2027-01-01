@@ -237,6 +237,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   font-weight: 600;
   color: #E6EBF3;
   text-decoration: none;
+  white-space: nowrap;
   transition: color .2s, background-color .2s;
 }
 .nav-link:hover { color: var(--gold-soft); background: rgba(255, 255, 255, .07); }
@@ -1596,7 +1597,7 @@ dialog.read-modal::backdrop { background: rgba(6, 12, 24, .72); }
 .footer-brand .footer-note { margin-top: 0; max-width: 460px; }
 
 /* ═══════════════════════════════════════════════════════════════
-   명예의 전당 · 합격 실적 (#results) — 2026-12-29 추가
+   명예의 전당 (#results) — 2026-12-29 추가
    ═══════════════════════════════════════════════════════════════ */
 .results { background: linear-gradient(180deg, #FFFDF8 0%, var(--white) 26%); }
 
@@ -1878,7 +1879,7 @@ dialog.result-lightbox { padding: 18px; }
 .result-lb-nav .icon { width: 24px; height: 24px; }
 .result-lb-nav:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
 
-/* ── 반응형: 합격 실적 · 로고 ── */
+/* ── 반응형: 명예의 전당 · 로고 ── */
 @media (max-width: 1100px) {
   .header-inner { gap: 16px; }
   .nav-link { padding: 9px 12px; font-size: 14.5px; }

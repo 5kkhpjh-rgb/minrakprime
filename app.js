@@ -161,7 +161,7 @@
     }).join("");
   }
 
-  /* ───────────── 2-2. 명예의 전당 · 합격 실적 ───────────── */
+  /* ───────────── 2-2. 명예의 전당 ───────────── */
   var results = D.results || {};
   setText("resultsEyebrow", results.eyebrow);
   setText("resultsTitle", results.title);
