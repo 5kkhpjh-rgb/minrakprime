@@ -63,7 +63,10 @@
     prev: '<path d="M14.5 6l-6 6 6 6"/>',
     next: '<path d="M9.5 6l6 6-6 6"/>',
     headphones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="13.5" width="4.2" height="6.2" rx="1.8"/><rect x="16.8" y="13.5" width="4.2" height="6.2" rx="1.8"/>',
-    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>'
+    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
+    download: '<path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/>',
+    print: '<path d="M7 9V4.5h10V9"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v5.5H7z"/>',
+    link: '<path d="M10.5 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>'
   };
 
   function icon(name, cls) {
@@ -1164,6 +1167,146 @@
     readModalClose.setAttribute("aria-label", ui.modalClose || "자료 닫기");
   }
 
+  var currentReadId = "";
+  var deepScrollTarget = "";
+  var READ_BRAND = "민락프라임 영어전문학원 · 상담 " + (phone || "031-876-8858");
+
+  /* 다운로드용 파일 이름: 제목에서 파일 이름에 쓸 수 없는 글자만 바꿉니다. */
+  function readFileTitle(title) {
+    var s = String(title || "학습자료")
+      .replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ()._·-]+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    if (s.length > 70) s = s.slice(0, 70).replace(/-+$/, "");
+    return s || "학습자료";
+  }
+
+  /* 다운로드한 .html 파일에 들어가는 자체 CSS(화면용 + 인쇄용) */
+  var READ_EXPORT_CSS = [
+    ":root { color-scheme: light; }",
+    "* { box-sizing: border-box; }",
+    "body { margin: 0; background: #F6F5F0; color: #1E2534; font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; line-height: 1.75; -webkit-text-size-adjust: 100%; }",
+    ".dl-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; background: #14264a; color: #fff; }",
+    ".dl-bar button { flex: none; padding: 10px 18px; border: 0; border-radius: 999px; background: #dfb454; color: #10203f; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }",
+    ".dl-bar span { font-size: 12.5px; opacity: .85; }",
+    ".dl-page { max-width: 840px; margin: 0 auto; padding: 28px 20px 40px; }",
+    ".dl-head { padding-bottom: 16px; border-bottom: 2px solid #d4a843; }",
+    ".dl-brand { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; color: #14264a; }",
+    ".dl-meta { margin: 0 0 10px; font-size: 12.5px; color: #5b6478; }",
+    ".dl-title { margin: 0; font-family: 'Noto Serif KR', 'Nanum Myeongjo', Georgia, serif; font-size: 26px; line-height: 1.4; color: #10203f; }",
+    ".dl-summary { margin: 10px 0 0; font-size: 14.5px; color: #4d5668; }",
+    ".dl-body { padding-top: 10px; }",
+    ".dl-foot { margin-top: 32px; padding-top: 14px; border-top: 1px solid #d9dde5; font-size: 12.5px; color: #5b6478; }",
+    ".rm-h { margin: 26px 0 10px; padding-left: 12px; border-left: 4px solid #d4a843; font-family: 'Noto Serif KR', 'Nanum Myeongjo', Georgia, serif; font-size: 19px; font-weight: 700; line-height: 1.45; color: #14264a; }",
+    ".rm-p { margin: 8px 0; font-size: 15.5px; }",
+    ".rm-list { display: grid; gap: 8px; margin: 10px 0; padding: 0; list-style: none; }",
+    ".rm-list li { position: relative; padding-left: 16px; font-size: 15px; }",
+    ".rm-list li::before { content: ''; position: absolute; left: 2px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #d4a843; }",
+    ".rm-check { display: grid; gap: 9px; margin: 10px 0; padding: 0; list-style: none; }",
+    ".rm-check li { display: flex; align-items: flex-start; gap: 9px; padding: 11px 14px; border: 1px solid #d9dde5; border-radius: 12px; background: #fff; font-size: 15px; }",
+    ".rm-check .icon { width: 17px; height: 17px; margin-top: 3px; flex: none; color: #90701f; }",
+    ".rm-table-wrap { margin: 12px 0 18px; max-width: 100%; overflow-x: auto; border: 1px solid #d9dde5; border-radius: 14px; background: #fff; }",
+    ".rm-table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.62; }",
+    ".rm-table th { padding: 11px 14px; background: #14264a; color: #fff; font-size: 13.5px; text-align: left; }",
+    ".rm-table td { padding: 11px 14px; border-top: 1px solid #d9dde5; vertical-align: top; }",
+    ".rm-table td:first-child { font-weight: 700; color: #14264a; }",
+    ".rm-table tbody tr:nth-child(even) td { background: #FCFBF7; }",
+    ".rm-note { margin: 14px 0 4px; padding: 14px 16px; border: 1px solid rgba(212,168,67,.45); border-radius: 12px; background: #FBF3E0; font-size: 14px; color: #5A4410; }",
+    "@media (max-width: 640px) { .dl-page { padding: 20px 16px 32px; } .dl-title { font-size: 21px; } .rm-table th, .rm-table td { padding: 9px 11px; } .rm-table td:first-child { white-space: normal; } }",
+    "@page { size: A4; margin: 14mm 12mm 14mm; }",
+    "@media print {",
+    "  body { background: #fff; }",
+    "  .dl-bar { display: none !important; }",
+    "  .dl-page { max-width: none; padding: 0; }",
+    "  .rm-table-wrap { overflow: visible; border-radius: 0; }",
+    "  .rm-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }",
+    "  .rm-h, h1, h2, h3 { break-after: avoid; page-break-after: avoid; }",
+    "  .rm-table tr, .rm-check li, .rm-list li { break-inside: avoid; page-break-inside: avoid; }",
+    "  thead { display: table-header-group; }",
+    "  .rm-table td:first-child { white-space: normal; }",
+    "}"
+  ].join("\n");
+
+  /* 자료 item → 다운로드용 독립 실행 .html 문서 */
+  function buildReadExportHtml(entry) {
+    var it = entry.item || {};
+    var metaParts = [];
+    if (entry.kind === "study") {
+      var g = studyGroups[it.group] || {};
+      if (g.label) metaParts.push(g.label);
+      if (it.grade) metaParts.push(studyGrades[it.grade] || it.grade);
+      if (it.tag) metaParts.push(it.tag);
+    } else {
+      if (it.category) metaParts.push(it.category);
+      if (it.date) metaParts.push(it.date);
+    }
+    var bodyHtml = (it.content || []).map(renderReadBlock).join("");
+    return "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n" +
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" +
+      "<title>" + esc(it.title || "학습자료") + " | 민락프라임 영어전문학원</title>\n" +
+      "<style>\n" + READ_EXPORT_CSS + "\n</style>\n</head>\n<body>\n" +
+      '<div class="dl-bar"><button type="button" onclick="window.print()">인쇄 / PDF 저장</button><span>민락프라임 영어전문학원 학습자료</span></div>\n' +
+      '<main class="dl-page">\n' +
+      '<header class="dl-head">' +
+        '<p class="dl-brand">' + esc(READ_BRAND) + "</p>" +
+        (metaParts.length ? '<p class="dl-meta">' + esc(metaParts.join(" · ")) + "</p>" : "") +
+        '<h1 class="dl-title">' + esc(it.title || "") + "</h1>" +
+        (it.summary ? '<p class="dl-summary">' + esc(it.summary) + "</p>" : "") +
+      "</header>\n" +
+      '<div class="dl-body">' + bodyHtml + "</div>\n" +
+      '<footer class="dl-foot">' + esc(READ_BRAND) + "</footer>\n" +
+      "</main>\n</body>\n</html>\n";
+  }
+
+  function downloadBlob(fileName, blob) {
+    if (!window.URL || !URL.createObjectURL) return false;
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    window.setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 4000);
+    return true;
+  }
+
+  /* 다운로드 버튼: downloadUrl(실제 PDF 등)이 있으면 그 파일을, 없으면 인쇄용 .html 파일을 받습니다. */
+  function downloadReadEntry() {
+    var entry = readables[currentReadId];
+    if (!entry) return;
+    var it = entry.item || {};
+    var fileName = "민락프라임-" + readFileTitle(it.title) + ".html";
+    var html = buildReadExportHtml(entry);
+    var ok = downloadBlob(fileName, new Blob([html], { type: "text/html;charset=utf-8" }));
+    showToast(ok ? (ui.downloadStarted || "다운로드를 시작했습니다. 브라우저의 다운로드 목록에서 확인하세요.") : (ui.downloadFailed || "다운로드를 시작하지 못했습니다."));
+  }
+
+  function readShareUrl(id) {
+    var base = String((window.location && window.location.href) || "").split("#")[0].split("?")[0];
+    return base + "?read=" + encodeURIComponent(id);
+  }
+
+  function copyReadLink() {
+    if (!currentReadId) return;
+    var url = readShareUrl(currentReadId);
+    var done = function () { showToast(ui.linkCopied || "링크가 복사되었습니다."); };
+    var fail = function () { showToast(ui.linkCopyFailed || "링크를 복사하지 못했습니다. 주소를 길게 눌러 복사해 주세요."); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(done, function () {
+        if (fallbackCopy(url)) done(); else fail();
+      });
+    } else if (fallbackCopy(url)) {
+      done();
+    } else {
+      fail();
+    }
+  }
+
   function renderReadBlock(b) {
     if (!b || !b.t) return "";
     if (b.t === "h") return '<h3 class="rm-h">' + esc(b.text) + "</h3>";
@@ -1199,6 +1342,7 @@
     var entry = readables[id];
     if (!entry || !readModal) return;
     var it = entry.item;
+    currentReadId = id;
     var metaHtml = "";
     if (entry.kind === "study") {
       var g = studyGroups[it.group] || {};
@@ -1216,7 +1360,19 @@
     readModalSummary.hidden = !it.summary;
     var bodyHtml = (it.content || []).map(renderReadBlock).join("");
     readModalBody.innerHTML = bodyHtml || ('<p class="rm-p">' + esc(ui.modalError || "자료 내용을 불러오지 못했습니다.") + "</p>");
-    var footHtml = "";
+    // 하단 액션 바: 다운로드 · 인쇄/PDF 저장 · 링크 복사
+    var footHtml = '<div class="read-modal-actions">';
+    var fileTitle = readFileTitle(it.title);
+    var isPdf = !!(it.downloadUrl && /\.pdf($|[?#])/i.test(it.downloadUrl));
+    if (it.downloadUrl) {
+      footHtml += '<a class="btn btn-gold btn-sm" href="' + esc(it.downloadUrl) + '" download="' + esc("민락프라임-" + fileTitle + (isPdf ? ".pdf" : "")) + '">' + icon("download") + "<span>" + (isPdf ? "PDF 다운로드" : "다운로드") + "</span></a>";
+      footHtml += '<a class="btn btn-outline-ink btn-sm" href="' + esc(it.downloadUrl) + '" target="_blank" rel="noopener" title="PDF가 새 탭에서 열립니다. 브라우저 PDF 화면에서 인쇄하거나 PDF로 저장하세요.">' + icon("print") + "<span>인쇄 / PDF 저장</span></a>";
+    } else {
+      footHtml += '<button class="btn btn-gold btn-sm" type="button" data-read-download>' + icon("download") + "<span>다운로드</span></button>";
+      footHtml += '<button class="btn btn-outline-ink btn-sm" type="button" data-read-print>' + icon("print") + "<span>인쇄 / PDF 저장</span></button>";
+    }
+    footHtml += '<button class="btn btn-outline-ink btn-sm" type="button" data-read-share>' + icon("link") + "<span>링크 복사</span></button>";
+    footHtml += "</div>";
     if (it.link && it.link.url) {
       footHtml += '<a class="btn btn-gold btn-sm" href="' + esc(it.link.url) + '"' + linkAttrs(it.link.url) + ">" + icon("arrow") + "<span>" + esc(it.link.label) + "</span></a>";
     }
@@ -1241,10 +1397,22 @@
   if (readModal) {
     readModal.addEventListener("close", function () {
       document.documentElement.classList.remove("is-modal-open");
+      // ?read= 딥링크로 열었다가 닫으면 해당 목록 자리로 이동시켜 줍니다.
+      if (deepScrollTarget) {
+        var targetSection = document.getElementById(deepScrollTarget);
+        deepScrollTarget = "";
+        if (targetSection && targetSection.scrollIntoView) targetSection.scrollIntoView();
+      }
     });
     readModal.addEventListener("click", function (e) {
       if (e.target === readModal) closeReadModal();
       if (e.target.closest("[data-modal-close]")) closeReadModal();
+    });
+    // 액션 바 버튼: 인쇄 / 다운로드(.html 생성) / 링크 복사
+    readModal.addEventListener("click", function (e) {
+      if (e.target.closest("[data-read-print]")) { window.print(); return; }
+      if (e.target.closest("[data-read-download]")) { downloadReadEntry(); return; }
+      if (e.target.closest("[data-read-share]")) { copyReadLink(); return; }
     });
   }
   if (readModalClose) readModalClose.addEventListener("click", closeReadModal);
@@ -1364,6 +1532,7 @@
     if (popupReadHideDate() !== popupDateKey()) {
       window.setTimeout(function () {
         if (promoModal && promoModal.open) return;
+        if (readModal && readModal.open) return;
         openEventPopup();
       }, 250);
     }
@@ -1513,5 +1682,16 @@
     } else {
       playReadingLoop();
     }
+  }
+
+  /* ───────────── 18. 읽기 모달 딥링크 (?read=자료ID) — 링크 하나로 해당 자료를 바로 엽니다 ───────────── */
+  var deepReadId = "";
+  try {
+    var deepReadMatch = /[?&]read=([^&#]+)/.exec(window.location.search || "");
+    if (deepReadMatch) deepReadId = decodeURIComponent(deepReadMatch[1].replace(/\+/g, " "));
+  } catch (err) { deepReadId = ""; }
+  if (deepReadId && readables[deepReadId]) {
+    deepScrollTarget = readables[deepReadId].kind === "study" ? "study" : "notices";
+    window.setTimeout(function () { openReadModal(deepReadId); }, 0);
   }
 })();

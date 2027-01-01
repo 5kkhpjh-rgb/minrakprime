@@ -1632,6 +1632,161 @@ dialog.read-modal::backdrop { background: rgba(6, 12, 24, .72); }
   color: #5A4410;
 }
 
+/* ───────────── 읽기 모달 액션 바 (다운로드 · 인쇄/PDF 저장 · 링크 복사) ───────────── */
+.read-modal-foot { align-items: center; }
+.read-modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-right: auto; }
+.read-modal-actions .btn { white-space: nowrap; }
+.read-modal-actions .btn .icon { width: 17px; height: 17px; }
+.read-modal-printhead,
+.read-modal-printfoot { display: none; }
+
+/* ───────────── 읽기 모달 A4 인쇄 전용 (인쇄 / PDF 저장 · Ctrl+P) ───────────── */
+@page { size: A4; margin: 14mm 12mm 16mm; }
+@media print {
+  html.is-modal-open,
+  html.is-modal-open body { overflow: visible !important; height: auto !important; background: #fff !important; }
+  html.is-modal-open body > *:not(#readModal) { display: none !important; }
+  html.is-modal-open dialog.read-modal[open] {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+    overflow: visible !important;
+  }
+  html.is-modal-open dialog.read-modal::backdrop { display: none !important; background: transparent !important; }
+  html.is-modal-open .read-modal-panel {
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+  html.is-modal-open .read-modal-head {
+    padding: 0 0 10pt !important;
+    border-bottom: 1.5pt solid #14264a !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+  html.is-modal-open .read-modal-printhead {
+    display: block !important;
+    margin: 0 0 8pt !important;
+    font-size: 9pt !important;
+    font-weight: 700 !important;
+    letter-spacing: .02em;
+    color: #14264a !important;
+  }
+  html.is-modal-open .read-modal-close { display: none !important; }
+  html.is-modal-open .read-modal-meta { margin-bottom: 5pt !important; gap: 6pt !important; }
+  html.is-modal-open .read-modal-cat,
+  html.is-modal-open .read-modal-tag {
+    padding: 1.5pt 5pt !important;
+    border: .75pt solid #14264a !important;
+    border-radius: 3pt !important;
+    background: transparent !important;
+    color: #14264a !important;
+    font-size: 8.5pt !important;
+  }
+  html.is-modal-open .badge {
+    padding: 1.5pt 5pt !important;
+    border: .75pt solid #14264a !important;
+    background: #fff !important;
+    color: #14264a !important;
+    font-size: 8.5pt !important;
+  }
+  html.is-modal-open .read-modal-date { color: #333 !important; font-size: 9pt !important; }
+  html.is-modal-open .read-modal-title { color: #10203f !important; font-size: 17pt !important; line-height: 1.35 !important; }
+  html.is-modal-open .read-modal-summary { margin-top: 5pt !important; color: #333 !important; font-size: 9.5pt !important; line-height: 1.6 !important; }
+  html.is-modal-open .read-modal-body { overflow: visible !important; padding: 10pt 0 0 !important; }
+  html.is-modal-open .read-modal-foot { display: none !important; }
+  html.is-modal-open .read-modal-printfoot {
+    display: block !important;
+    position: fixed !important;
+    left: 0;
+    right: 0;
+    bottom: -13mm;
+    padding-top: 3pt;
+    border-top: .75pt solid #14264a;
+    font-size: 8pt !important;
+    line-height: 1.4 !important;
+    color: #14264a !important;
+    text-align: center;
+  }
+  html.is-modal-open .rm-h {
+    margin: 14pt 0 5pt !important;
+    padding-left: 7pt !important;
+    border-left: 2.5pt solid #d4a843 !important;
+    font-size: 12.5pt !important;
+    line-height: 1.4 !important;
+    color: #14264a !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  html.is-modal-open .rm-p { margin: 4pt 0 !important; font-size: 10.5pt !important; line-height: 1.7 !important; color: #111 !important; }
+  html.is-modal-open .rm-list { gap: 3pt !important; margin: 5pt 0 !important; }
+  html.is-modal-open .rm-list li { font-size: 10.5pt !important; line-height: 1.65 !important; color: #111 !important; break-inside: avoid; page-break-inside: avoid; }
+  html.is-modal-open .rm-check { gap: 4pt !important; margin: 6pt 0 !important; }
+  html.is-modal-open .rm-check li {
+    padding: 6pt 8pt !important;
+    border: .75pt solid #b9c0cc !important;
+    border-radius: 4pt !important;
+    background: #fff !important;
+    font-size: 10.5pt !important;
+    line-height: 1.6 !important;
+    color: #111 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  html.is-modal-open .rm-check .icon { width: 11pt !important; height: 11pt !important; color: #14264a !important; }
+  html.is-modal-open .rm-table-wrap {
+    margin: 6pt 0 10pt !important;
+    overflow: visible !important;
+    border: .75pt solid #b9c0cc !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+  }
+  html.is-modal-open .rm-table { font-size: 9pt !important; line-height: 1.55 !important; }
+  html.is-modal-open .rm-table th {
+    padding: 5pt 6pt !important;
+    background: #14264a !important;
+    color: #fff !important;
+    font-size: 8.5pt !important;
+    white-space: normal !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html.is-modal-open .rm-table td { padding: 5pt 6pt !important; border-top: .5pt solid #b9c0cc !important; color: #111 !important; }
+  html.is-modal-open .rm-table td:first-child { color: #14264a !important; white-space: normal !important; }
+  html.is-modal-open .rm-table tbody tr:nth-child(even) td { background: #F6F7FA !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html.is-modal-open .rm-table thead { display: table-header-group; }
+  html.is-modal-open .rm-table tr { break-inside: avoid; page-break-inside: avoid; }
+  html.is-modal-open .rm-note {
+    margin: 8pt 0 3pt !important;
+    padding: 7pt 9pt !important;
+    border: .75pt solid #d4a843 !important;
+    border-radius: 4pt !important;
+    background: #FBF6E8 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.6 !important;
+    color: #3d2f0a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html.is-modal-open a { color: inherit !important; text-decoration: none !important; }
+  html.is-modal-open .icon { color: #14264a !important; }
+}
+
 /* ───────────── 반응형: 태블릿 ───────────── */
 @media (max-width: 1100px) {
   .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1791,7 +1946,10 @@ dialog.read-modal::backdrop { background: rgba(6, 12, 24, .72); }
   .read-modal-head { padding: 20px 64px 18px 20px; }
   .read-modal-close { top: 14px; right: 14px; width: 40px; height: 40px; }
   .read-modal-body { padding: 20px 18px 26px; }
-  .read-modal-foot { padding: 12px 18px; }
+  .read-modal-foot { padding: 12px 18px; align-items: stretch; }
+  .read-modal-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; margin-right: 0; }
+  .read-modal-actions .btn { width: 100%; padding-left: 8px; padding-right: 8px; font-size: 13.5px; }
+  .read-modal-foot > .btn { align-self: flex-end; }
   .rm-h { font-size: 17.5px; margin-top: 22px; }
   .rm-p { font-size: 15px; }
   .rm-list li { font-size: 14.5px; }
