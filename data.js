@@ -2920,8 +2920,8 @@ window.SITE_DATA = {
         publisher: "천재(조수경)",
         publisherTab: "common",
         downloadUrl: "downloads/high1-chunjae-jsk-l1.pdf",
-        title: "고1 공통영어1 천재(조수경) 1과 — 핵심 요약 + 상세 지문분석 PDF",
-        summary: "Lesson 1. For a Better School Life — 단원·주제·목표어법 3줄 요약, 핵심 어휘 5개, 논리 흐름, 함정 포인트만 빠르게 보고, 전체 상세 지문분석(문장별 끊어 읽기·직독직해·어법·지칭·어휘 14개·연습문항)은 PDF 다운로드·인쇄로 받아 보세요.",
+        title: "고1 천재(조수경) 1과 — 핵심 요약 + 상세 지문분석 PDF",
+        summary: "단원·목표어법·핵심 어휘 5개·논리 흐름·함정 포인트 요약 — 전체 상세 지문분석은 아래 PDF로",
         content: [
           { t: "h", text: "① 단원 · 주제 · 목표어법" },
           { t: "list", items: [
