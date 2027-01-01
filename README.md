@@ -35,7 +35,7 @@ minrakprime-website/
 | 전화번호 | `academy` → `phone` (한 곳만 고치면 상단·히어로·하단 바·푸터에 모두 반영) |
 | 주소 | `academy` → `address` (주소 복사 버튼에도 그대로 복사됨) |
 | 맨 위 큰 문구 | `hero` → `titleLine1`, `titleAccent`, `titleLine2`, `description` |
-| 학습 컨셉 + 운영 안내 5장 | `features` → `items` (학습 컨셉 3축 카드 + 정원·레벨테스트 카드) |
+| 학습 컨셉 + 운영 안내 5장 | `features` → `items` (학습 컨셉 3축 카드 + 밀착 관리·레벨테스트 카드) |
 | 과정 안내(고등부·중등부) | `programs` → `items` |
 | 상단 메뉴 6개 | `nav` → `links` (명예의 전당 / 초등 4·5·6 / 중등부 / 고등부 / 최신 소식 / 학습방) |
 | 입시자료 | `notices` → `items` (맨 위에 쓴 것이 화면 맨 위에 나옵니다. 카드 클릭 → 읽기 모달) |
