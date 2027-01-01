@@ -2925,16 +2925,16 @@ window.SITE_DATA = {
         content: [
           { t: "h", text: "① 단원 · 주제 · 목표어법" },
           { t: "list", items: [
-            "단원·제목: 고1 공통영어1 · 천재(조수경) · Lesson 1. For a Better School Life (더 나은 학교생활을 위하여)",
-            "주제: 행동의 이유를 이해하고, 스스로의 선택과 습관을 설계해 더 나은 학교생활을 만든다",
-            "목표어법: ① 동사구를 대신하는 do so ② 목적격 보어 to부정사(advise·encourage + O + to-v) — 틀 1 수일치 · 틀 2 -ing(능동)/-ed(수동) · 틀 3 관계사·접속사",
+            "단원: 고1 공통영어1 · 천재(조수경) — Lesson 1. For a Better School Life",
+            "주제: 행동의 이유를 이해하고, 스스로의 선택과 습관을 설계한다",
+            "목표어법: ① do so ② 목적격 보어 to부정사 · 틀 1 수일치 · 틀 2 -ing/-ed · 틀 3 관계사·접속사",
           ] },
           { t: "h", text: "② 핵심 요지" },
           { t: "p", text: "Understanding why we behave the way we do is the first step toward designing a better school life." },
           { t: "p", text: "(우리가 왜 그렇게 행동하는지 이해하는 것이 더 나은 학교생활을 설계하는 첫걸음이다.)" },
           { t: "h", text: "③ 핵심 어휘 TOP 5" },
           { t: "list", items: [
-            "intention 의도 · vague 막연한 · rely on ~에 의지하다 · cue 신호 · encourage 격려하다 (상세 어휘 14개는 PDF에)",
+            "intention 의도 · vague 막연한 · rely on ~에 의지하다 · cue 신호 · encourage 격려하다 (전체 14개는 PDF에)",
           ] },
           { t: "h", text: "④ 논리 흐름" },
           { t: "list", items: [
@@ -2945,8 +2945,8 @@ window.SITE_DATA = {
           ] },
           { t: "h", text: "⑤ 함정 포인트" },
           { t: "list", items: [
-            "advise·encourage + 목적어 + to부정사 — 동사원형·동명사 불가, encourage는 사역동사가 아님",
-            "명사와 분사의 관계: ‘직접 하는’ → 현재분사(-ing) following / ‘되는’ → 과거분사(-ed) given·written",
+            "advise·encourage + O + to부정사 — 동사원형·동명사 불가(사역동사 아님)",
+            "‘직접 하는’ → 현재분사(-ing) following / ‘되는’ → 과거분사(-ed) given·written",
             "동명사구 주어는 단수 취급(Understanding ~ allows) · how절은 ‘의문사 + 주어 + 동사’ 어순",
           ] },
           { t: "note", text: "전체 상세 지문분석(문장별 끊어 읽기·직독직해·어법·지칭·어휘 14개·연습문항)은 아래 PDF 다운로드/인쇄에서 확인하세요." },
