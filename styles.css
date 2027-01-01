@@ -472,7 +472,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
 }
 .hero-card-inner {
   position: relative;
-  padding: 34px 30px 26px;
+  padding: 28px 30px 22px;
   border: 1px solid rgba(212, 168, 67, .55);
   border-radius: 14px;
   background: linear-gradient(180deg, rgba(255, 255, 255, .94) 0%, rgba(251, 246, 235, .94) 58%, rgba(247, 240, 224, .94) 100%);
@@ -493,7 +493,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
 .hero-card-inner::before { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
 .hero-card-inner::after { right: 8px; bottom: 8px; border-width: 0 1px 1px 0; }
 
-.hero-card-mark { margin-bottom: 10px; font-size: 11.5px; font-weight: 800; letter-spacing: .28em; color: var(--gold-ink); }
+.hero-card-mark { margin-bottom: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .28em; color: var(--gold-ink); }
 .hero-card-title {
   font-family: var(--font-serif);
   font-size: 34px;
@@ -502,19 +502,63 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   letter-spacing: -.02em;
   color: var(--navy);
 }
-.hero-card-sub { margin: 4px 0 22px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
-.hero-card-rows { padding-top: 8px; border-top: 1px solid var(--line); text-align: left; }
+.hero-card-sub { margin: 4px 0 16px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+.hero-card-rows { padding-top: 6px; border-top: 1px solid var(--line); text-align: left; }
 .hero-card-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding: 11px 0;
+  padding: 9px 0;
   border-bottom: 1px dashed var(--line-strong);
 }
 .hero-card-row dt { font-size: 14px; color: var(--muted); }
 .hero-card-row dd { font-size: 15px; font-weight: 800; color: var(--navy); }
-.hero-card-foot { margin-top: 16px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+
+/* 학습 컨셉 — 카드 상단 요약 행 + 3축 작은 행 (독해 · 듣기 · 어법) */
+.hero-card-row--concept-head { padding-bottom: 10px; }
+.hero-card-row--concept-head dt { color: var(--gold-ink); font-weight: 800; }
+.hero-card-row--concept-head dd { letter-spacing: -.01em; }
+.hero-card-row--concept {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 10px;
+  padding: 7px 0;
+}
+.hero-card-row--concept dt {
+  display: inline-flex;
+  justify-content: center;
+  padding: 1px 0 2px;
+  border-radius: 6px;
+  background: var(--gold-tint);
+  color: var(--gold-ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.hero-card-row--concept dd {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--navy);
+  text-align: left;
+}
+.hero-card-concept-note {
+  display: inline-block;
+  margin: 3px 0 0 4px;
+  padding: 1px 8px;
+  border: 1px solid rgba(212, 168, 67, .45);
+  border-radius: 999px;
+  background: #FFF9EC;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  color: var(--gold-ink);
+  white-space: nowrap;
+}
+.hero-card-foot { margin-top: 12px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
 
 /* ───────────── 섹션 공통 ───────────── */
 .section { padding: 96px 0; }
@@ -543,8 +587,9 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
 .section-head-dark .eyebrow { color: var(--gold-soft); }
 
 /* ───────────── 핵심 특징 ───────────── */
-.feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-.feature-card {
+.feature-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+/* 학습 컨셉 3장 + 운영 안내 2장: 윗줄 3열, 아랫줄 2열 */
+.feature-card { grid-column: span 2;
   display: flex;
   flex-direction: column;
   padding: 28px 24px 30px;
@@ -578,6 +623,25 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 10px); }
   color: var(--navy);
 }
 .feature-body { font-size: 15px; line-height: 1.75; color: var(--muted); }
+.feature-card:nth-child(n+4) { grid-column: span 3; }
+/* 학습 컨셉 3축 카드 — 골드 틴트 강조 + 핵심 한 줄 태그 */
+.feature-card--concept {
+  background: linear-gradient(180deg, #FFFDF8 0%, var(--white) 46%);
+  border-color: rgba(212, 168, 67, .45);
+}
+.feature-tag {
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 4px 11px;
+  border: 1px solid rgba(212, 168, 67, .45);
+  border-radius: 999px;
+  background: var(--gold-tint);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  color: var(--gold-ink);
+}
 
 /* ───────────── 과정 안내 ───────────── */
 .program-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
@@ -1429,6 +1493,8 @@ dialog.read-modal::backdrop { background: rgba(6, 12, 24, .72); }
 /* ───────────── 반응형: 태블릿 ───────────── */
 @media (max-width: 1100px) {
   .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature-card, .feature-card:nth-child(n+4) { grid-column: auto; }
+  .feature-card:nth-child(5) { grid-column: 1 / -1; }
   .channel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .program-grid { gap: 18px; }
   .program-body { padding: 24px 22px 26px; }
@@ -1503,6 +1569,7 @@ dialog.read-modal::backdrop { background: rgba(6, 12, 24, .72); }
 
   .feature-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .feature-card { padding: 24px 20px 26px; }
+  .feature-card:nth-child(5) { grid-column: auto; }
 
   .program-media { height: 250px; padding: 14px; }
   .program-body { padding: 22px 20px 24px; }

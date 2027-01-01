@@ -61,7 +61,9 @@
     close: '<path d="M6 6l12 12M18 6L6 18"/>',
     checkSm: '<path d="M5 12.5l4.2 4.2L19 7"/>',
     prev: '<path d="M14.5 6l-6 6 6 6"/>',
-    next: '<path d="M9.5 6l6 6-6 6"/>'
+    next: '<path d="M9.5 6l6 6-6 6"/>',
+    headphones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="13.5" width="4.2" height="6.2" rx="1.8"/><rect x="16.8" y="13.5" width="4.2" height="6.2" rx="1.8"/>',
+    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>'
   };
 
   function icon(name, cls) {
@@ -157,6 +159,14 @@
   var cardRows = $("heroCardRows");
   if (cardRows && Array.isArray(card.rows)) {
     cardRows.innerHTML = card.rows.map(function (r) {
+      if (Array.isArray(r.concept) && r.concept.length) {
+        var head = '<div class="hero-card-row hero-card-row--concept-head"><dt>' + esc(r.label) + "</dt><dd>" + esc(r.value) + "</dd></div>";
+        var subs = r.concept.map(function (c) {
+          return '<div class="hero-card-row hero-card-row--concept"><dt>' + esc(c.key) + "</dt><dd>" + esc(c.desc) +
+            (c.note ? '<em class="hero-card-concept-note">' + esc(c.note) + "</em>" : "") + "</dd></div>";
+        }).join("");
+        return head + subs;
+      }
       return "<div class=\"hero-card-row\"><dt>" + esc(r.label) + "</dt><dd>" + esc(r.value) + "</dd></div>";
     }).join("");
   }
@@ -435,8 +445,9 @@
   if (featureGrid && Array.isArray(features.items)) {
     featureGrid.innerHTML = features.items.map(function (f, i) {
       var num = (i + 1 < 10 ? "0" : "") + (i + 1);
-      return '<article class="feature-card">' +
+      return '<article class="feature-card' + (f.tag ? " feature-card--concept" : "") + '">' +
         '<div class="feature-top"><span class="feature-icon">' + icon(f.icon) + '</span><span class="feature-num" aria-hidden="true">' + num + "</span></div>" +
+        (f.tag ? '<p class="feature-tag">' + esc(f.tag) + "</p>" : "") +
         '<h3 class="feature-title">' + esc(f.title) + "</h3>" +
         '<p class="feature-body">' + esc(f.body) + "</p>" +
         "</article>";
