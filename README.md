@@ -12,9 +12,13 @@ minrakprime-website/
 ├── images/
 │   ├── flyer-high.png     ← 고등부 전단지
 │   ├── flyer-middle.png   ← 중등부 전단지
-│   └── promo-poster.jpg   ← 홍보 영상 대표 이미지(포스터)
+│   ├── promo-poster.jpg   ← 홍보 영상 대표 이미지(포스터)
+│   ├── reading-loop-poster.jpg    ← 독해 철학 분위기 영상 대표 이미지
+│   ├── banner-curriculum.jpg      ← 과정 안내 가로형 배너
+│   └── banner-study.jpg           ← 학습방 가로형 배너
 ├── assets/video/
-│   └── minrakprime-promo-9x16.mp4   ← 홍보 영상(세로 9:16 · 42초 · 소리 있음)
+│   ├── minrakprime-promo-9x16.mp4           ← 홍보 영상(세로 9:16 · 42초 · 소리 있음)
+│   └── minrakprime-reading-loop-16x9.mp4     ← 독해 철학 분위기 영상(가로 16:9 · 7초 · 무음)
 └── preview/        ← 미리보기 스크린샷
 ```
 
@@ -92,6 +96,14 @@ minrakprime-website/
 - **명예의 전당**(합격 대학·학과 보드 옆, 모바일은 보드 아래) — **소리 없이 자동으로** 반복 재생됩니다.
 
 영상을 새로 바꾸면 `assets/video/minrakprime-promo-9x16.mp4` 파일을 같은 이름으로 덮어쓰면 끝입니다(세로 9:16 권장). 대표 이미지(포스터)는 `images/promo-poster.jpg` 를 바꾸면 되고, 영상 첫 화면이 아니라 영상 속 한 장면을 쓰면 됩니다. 영상은 커서(대략 20MB 이하) 홈페이지가 무거워지지 않게 해 주세요.
+
+### 가로형 배너·분위기 영상 바꾸는 법
+
+- **민락프라임을 선택하는 이유(학원 철학)** 맨 위 — 무음 분위기 영상 `assets/video/minrakprime-reading-loop-16x9.mp4` (가로 16:9 · 7초 · 소리 없음). 화면에 25% 들어올 때만 재생되고, 모션 최소화 설정에서는 포스터만 보입니다. 포스터는 `images/reading-loop-poster.jpg`.
+- **과정 안내(커리큘럼)** 맨 위 — 가로형 배너 `images/banner-curriculum.jpg` (16:9 · 1280×720).
+- **학습방(자료실)** 맨 위 — 가로형 배너 `images/banner-study.jpg` (16:9 · 1280×720).
+
+세 배너의 한글 문구는 이미지가 아니라 `index.html` 안의 `section-banner-copy` 에 있습니다. 문구를 고치려면 해당 부분의 글자만 바꾸면 되고, 이미지를 바꿀 때는 같은 이름으로 덮어쓰면 됩니다(이미지 안에는 글자를 넣지 않습니다).
 
 ### 전단지 사진 바꾸는 법
 

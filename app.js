@@ -1293,4 +1293,33 @@
       playHonorVideo();
     }
   }
+
+  /* ───────────── 17. 가로형 분위기 영상(#about) — 화면에 25% 들어올 때만 소리 없이 재생 ───────────── */
+  var readingLoopVideo = $("readingLoopVideo");
+  if (readingLoopVideo) {
+    var pauseReadingLoop = function () {
+      try { readingLoopVideo.pause(); } catch (err) { /* 재생 전이면 그대로 둡니다. */ }
+    };
+    var playReadingLoop = function () {
+      if (promoReduceMotion) return;
+      readingLoopVideo.muted = true;
+      var p = readingLoopVideo.play();
+      if (p && typeof p.catch === "function") p.catch(function () { /* 자동 재생이 막히면 포스터만 보입니다. */ });
+    };
+    if (promoReduceMotion) {
+      // 모션 최소화 설정에서는 자동 재생하지 않고 포스터만 보여 줍니다.
+      readingLoopVideo.removeAttribute("loop");
+      pauseReadingLoop();
+    } else if ("IntersectionObserver" in window) {
+      var readingLoopObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) playReadingLoop();
+          else pauseReadingLoop();
+        });
+      }, { threshold: 0.25 });
+      readingLoopObserver.observe(readingLoopVideo);
+    } else {
+      playReadingLoop();
+    }
+  }
 })();
