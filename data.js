@@ -2812,6 +2812,45 @@ window.SITE_DATA = {
           { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
         ],
       },
+      {
+        id: "go2-2026-03-22",
+        group: "high",
+        grade: "고2",
+        tag: "2026년 3월 학평 · 22번",
+        skillType: ["reading", "vocab", "grammar"],
+        downloadUrl: "downloads/go2-2026-03-22.pdf",
+        title: "고2 2026년 3월 학평 영어 22번 — 장거리 승객과 통근객, 역 안의 두 동선을 분리해 혼선을 막아야 (풀버전 분석)",
+        summary: "2026년 3월 고2 학평 영어영역 22번 지문 상세 분석 + 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전 PDF(핵심 요약 포함)",
+        content: [
+          { t: "h", text: "① 한눈에" },
+          { t: "list", items: [
+            "출처: 2026년 3월 고2 전국연합학력평가 영어영역 22번 · 정답 ④",
+            "핵심 소재: 역 구역의 두 이동 흐름 — 짐 많고 느린 장거리 승객 vs. 짐 없고 빠른 통근객",
+            "주제: 장거리 승객과 통근객의 동선을 분리해 충돌과 혼선을 막아야 한다",
+            "제목: Separate Paths in the Station: Intercity Travelers vs. Commuters",
+          ] },
+          { t: "h", text: "② 글의 흐름 (도입 → 대조 → 주장 → 방안)" },
+          { t: "list", items: [
+            "도입(S1~S2): 장거리 승객 — 천천히 이동 · 역 이용 절차에 서툴고 짐이 많으며 갈아타기 대기·정보·음식·좌석이 필요",
+            "대조(S3~S4): 통근객 — 역 구조에 익숙 · 짐이 거의 없고 서두름 · 지역 거리와 교통으로의 직접 연결을 원함",
+            "주장(S5): 두 이동 유형을 분리해야 충돌과 혼선을 피할 수 있음 (글의 중심 문장)",
+            "방안(S6~S9): 큰 역은 층 분리 · 작은 역은 승강장 분리와 동선 비교차 · 역 자체 분리 · 명확·간결한 안내 표지",
+          ] },
+          { t: "h", text: "③ 정답 근거 · 오답 포인트" },
+          { t: "list", items: [
+            "정답 ④ — These two types of traffic should be kept separate to avoid conflict and confusion = 두 동선을 분리해 혼선을 막음",
+            "① 휴식 공간 '필수적'은 과장 · ② 배차 간격은 언급 없음 · ③ '실시간 교통 정보'는 안내 표지를 말 바꾼 것",
+            "⑤ 역 미관 조성은 언급 없음 — comfortable place to sit은 장거리 승객의 필요 중 하나일 뿐",
+          ] },
+          { t: "h", text: "④ 꼭 챙길 어휘 · 구문" },
+          { t: "list", items: [
+            "intercity 도시 간의 · be familiar with ~에 익숙하다 · routine 정해진 절차 · baggage/luggage 짐 · retrieve 되찾다 · connection 갈아타기 · commuter 통근자 · on the other hand 반면에 · keep A separate A를 분리해 두다 · conflict 충돌 · routed 유도된 · channelization 동선 유도 · concise 간결한",
+            "These two types of traffic should be kept separate to avoid conflict and confusion. — 글의 중심 문장(요지 직접 근거)",
+            "should be used and (should be) routed 수동태 병렬 · so that + 절(~하도록) · 주어 signs and other means(복수) → are desirable",
+          ] },
+          { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
+        ],
+      },
       /* ── 고등부 · 고3 ─────────────────────────────────────────── */
       {
         id: "high-vocab",
