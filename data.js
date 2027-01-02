@@ -2851,6 +2851,45 @@ window.SITE_DATA = {
           { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
         ],
       },
+      {
+        id: "go2-2026-03-23",
+        group: "high",
+        grade: "고2",
+        tag: "2026년 3월 학평 · 23번",
+        skillType: ["reading", "vocab", "grammar"],
+        downloadUrl: "downloads/go2-2026-03-23.pdf",
+        title: "고2 2026년 3월 학평 영어 23번 — 조명 큐마다 ‘동기’가 필요하다, 장면과 전환을 빚는 목적 있는 조명 (풀버전 분석)",
+        summary: "2026년 3월 고2 학평 영어영역 23번 지문 상세 분석 + 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전 PDF(핵심 요약 포함)",
+        content: [
+          { t: "h", text: "① 한눈에" },
+          { t: "list", items: [
+            "출처: 2026년 3월 고2 전국연합학력평가 영어영역 23번 · 정답 ②",
+            "핵심 소재: 공연 조명의 조명 상태(lighting states)와 조명 큐(lighting cue) — 큐마다 필요한 동기(motivation)",
+            "주제: 공연 조명은 동기를 가진 조명 큐로 장면을 빚고 전환을 이끌어야 한다",
+            "제목: Motivated Cues: Purposeful Lighting for Scenes and Transitions",
+          ] },
+          { t: "h", text: "② 글의 흐름 (도입 → 주장 → 예시 → 결론)" },
+          { t: "list", items: [
+            "도입(S1~S2): 공연 조명 = 여러 조명 상태(looks) · 각 조명 큐가 새 상태로의 변화를 일으킴",
+            "주장(S3): 배우처럼 조명 큐도 보통 동기(motivation)가 필요함 (중심 문장)",
+            "예시(S4~S5): 뚜렷한 동기 — 배우가 스위치를 켤 때 방 밝히기 · 댄스 넘버 끝의 급격한 밝기 증가(버튼 큐) / 미묘한 동기 — 몇 분에 걸친 분위기 변화(노을 언급, 평온 → 위협)",
+            "결론(S6): ‘이 공연에서 조명이 무엇을 할 것인가?’를 매 순간 · 각 극적 단위(장면) · 각 전환마다 물어야 함",
+          ] },
+          { t: "h", text: "③ 정답 근거 · 오답 포인트" },
+          { t: "list", items: [
+            "정답 ② — purposeful = need a motivation(목적 있는 조명) · shaping scenes = each dramatic unit or scene · shifts in performance = each transition",
+            "① 관객의 능동적 참여 유도는 언급 없음 · ③ ‘over a number of minutes’는 시간 경과 표시법이 아님 · ④ commercial effects 언급 없음",
+            "⑤ 조명 상태·큐·버튼 큐 용어는 나오지만 설계의 기술적 과정이 아니라 큐마다 동기(목적)가 핵심",
+          ] },
+          { t: "h", text: "④ 꼭 챙길 어휘 · 구문" },
+          { t: "list", items: [
+            "performance 공연 · be made up of ~로 구성되다 · look (조명의) 룩 · lighting state 조명 상태 · cue 큐 · trigger 촉발하다 · motivation 동기 · obvious 뚜렷한 · brighten 밝히다 · intensity 세기 · subtle 미묘한 · atmosphere 분위기 · threatening 위협적인 · transition 전환",
+            "Like actors, lighting cues usually need a motivation. — 글의 중심 문장(주제 직접 근거)",
+            "Each lighting cue triggers ~ (Each + 단수 → 3인칭 단수) · a cue required to brighten ~ (과거분사) · which we have called lighting states (목적격 관계대명사) · needs to be asked (수동태)",
+          ] },
+          { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
+        ],
+      },
       /* ── 고등부 · 고3 ─────────────────────────────────────────── */
       {
         id: "high-vocab",
