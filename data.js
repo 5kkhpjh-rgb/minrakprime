@@ -2773,6 +2773,45 @@ window.SITE_DATA = {
           { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
         ],
       },
+      {
+        id: "go2-2026-03-21",
+        group: "high",
+        grade: "고2",
+        tag: "2026년 3월 학평 · 21번",
+        skillType: ["reading", "vocab", "grammar"],
+        downloadUrl: "downloads/go2-2026-03-21.pdf",
+        title: "고2 2026년 3월 학평 영어 21번 — '무표정한 얼굴'에 담긴 뜻: 답에 평가적 반응 보이지 않기 (풀버전 분석)",
+        summary: "2026년 3월 고2 학평 영어영역 21번 지문 상세 분석 + 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전 PDF(핵심 요약 포함)",
+        content: [
+          { t: "h", text: "① 한눈에" },
+          { t: "list", items: [
+            "출처: 2026년 3월 고2 전국연합학력평가 영어영역 21번 · 정답 ②",
+            "핵심 소재: 존중하는 수학 학습 공동체 — 모든 답을 판단 없이 받아들이는 교사의 '무표정한 얼굴'",
+            "주제: 존중하는 학습 공동체를 만들려면 교사는 학생의 답에 평가적 반응을 보이지 않아야 한다",
+            "제목: The “Blank Face” Teacher: Accepting Answers Without Judgment",
+          ] },
+          { t: "h", text: "② 글의 흐름 (도입 → 전환 → 결론)" },
+          { t: "list", items: [
+            "도입(S1~S2): 첫걸음은 모든 답의 수용 — 이것이 없으면 풍부한 수학 토론이 일어날 수 없음",
+            "이유(S3~S5): 틀린 답 = 오개념 → 드러내야 직면 · 안전한 학생은 틀린 답도 공유 · 비하 없이 수용",
+            "실천(S6~S7): 동의·반대를 나타내는 말·표정 없이 모든 답을 기록 → '무표정한 얼굴' 연습",
+            "결론(S8~S9): 학생은 교사를 정답의 원천으로 봄 → 지식의 근원을 학생에게로 옮겨야 함",
+          ] },
+          { t: "h", text: "③ 정답 근거 · 오답 포인트" },
+          { t: "list", items: [
+            "정답 ② — 바로 앞 문장 without giving any verbal or physical expressions that indicate agreement or disagreement = 평가적 반응(evaluative responses)의 억제(suppressing)",
+            "① 감정적 갈등 해결 충동은 언급 없음 · ③ 모든 답을 '옳다'고 취급하는 것이 아님 · ④ 오개념을 드러내라는 말이 아님",
+            "⑤ controlling facial expressions는 맞지만 목적을 strict authority로 바꿔 놓아 틀림",
+          ] },
+          { t: "h", text: "④ 꼭 챙길 어휘 · 구문" },
+          { t: "list", items: [
+            "establish 세우다 · acceptance 수용 · regardless of ~에 관계없이 · be rooted in ~에 뿌리를 두다 · misconception 오개념 · bring A to the forefront A를 앞에 드러내다 · confront 직면하다 · derogatory 비하하는 · indicate 나타내다 · suppress 억제하다 · evaluative 평가적인 · shift 옮기다",
+            "As educators we can model this by recording all answers to be considered without giving any verbal or physical expressions that indicate agreement or disagreement with any answer. — 'blank face'의 직접 근거 문장",
+            "help + 목적어 + 동사원형(confront) · be willing to + 동사원형 · risk + 동명사(sharing) · 동명사구 주어 Part of building ~ → 단수 is · equip + 목적어 + to부정사(defend)",
+          ] },
+          { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
+        ],
+      },
       /* ── 고등부 · 고3 ─────────────────────────────────────────── */
       {
         id: "high-vocab",
