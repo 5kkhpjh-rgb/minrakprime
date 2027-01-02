@@ -2987,6 +2987,45 @@ window.SITE_DATA = {
           { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
         ],
       },
+      {
+        id: "go2-2026-03-29",
+        group: "high",
+        grade: "고2",
+        tag: "2026년 3월 학평 · 29번",
+        skillType: ["reading", "vocab", "grammar"],
+        downloadUrl: "downloads/go2-2026-03-29.pdf",
+        title: "고2 2026년 3월 학평 영어 29번 — 산업혁명이 낳은 ‘진짜 피아노 공장’, 견습생 상점에서 공장제로 (풀버전 분석)",
+        summary: "2026년 3월 고2 학평 영어영역 29번 지문 상세 분석 + 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전 PDF(핵심 요약 포함)",
+        content: [
+          { t: "h", text: "① 한눈에" },
+          { t: "list", items: [
+            "출처: 2026년 3월 고2 전국연합학력평가 영어영역 29번 · 정답 ④ (occurring → occurred)",
+            "핵심 소재: 산업혁명이 만든 새 제조 방식 ‘현대적 공장’ — 피아노 제조도 견습생 상점에서 공장제로",
+            "주제: 산업혁명은 ‘현대적 공장’이라는 새 제조 방식을 발명했고, 피아노 제조도 공장제로 옮겨가 효율과 품질이 높아졌다",
+            "제목(요약): The Industrial Revolution’s Real Product: The Modern Factory",
+          ] },
+          { t: "h", text: "② 글의 흐름 (도입 → 배경 → 핵심 → 결과)" },
+          { t: "list", items: [
+            "도입(S1~S2): 산업혁명은 새 재료·기계만이 아니라 새 제조 방식, 곧 ‘현대적 공장’을 발명함",
+            "배경(S3~S4): 1850년경 이전 피아노 상점은 견습생 제도 · 큰 상점은 사운드보드·해머 전문가를 둠",
+            "전환(S5): 그러나 가장 큰 제작자조차 일인당 연 5–10대 이하 — 피아노는 여전히 사실상 하나씩 제작",
+            "핵심·결과(S6~S8): 진짜 피아노 공장이 미국에서 시작(Chickering·Steinway) → 효율·품질 향상, 자체 주철 주조 시설",
+          ] },
+          { t: "h", text: "③ 정답 근거 · 밑줄 ①~⑤ 어법 포인트" },
+          { t: "list", items: [
+            "정답 ④ occurring → occurred — 주어 The development(~의 발달)에 이어지는 정동사가 없어 occurring(분사)이 아니라 occurred(과거 동사)가 와야 함",
+            "① in which(전치사+관계대명사, an apprentice system) · ② did(강조의 do)+원형 have · ③ were made(수동태) · ⑤ its(one of the factories = 단수)",
+            "led by Jonas Chickering ~ and later the Steinway family ~: The development를 꾸미는 과거분사구(수동)",
+          ] },
+          { t: "h", text: "④ 꼭 챙길 어휘 · 구문" },
+          { t: "list", items: [
+            "revolution 혁명 · invent 발명하다 · process 과정 · manufacture 제조하다 · prior to ~ 이전에 · apprentice 견습생 · trade 업종·기술 · specialist 전문가 · essentially 사실상 · occur 일어나다 · efficiency 효율 · facility 시설 · available 구할 수 있는 · soundboard 울림판",
+            "do more than just + 동사원형「단순히 ~만 하지 않다」 · in which + teach 4형식(teach A B) · one of + 복수명사 → 단수 주어(had·its) · which were thought to be the best available",
+            "산업혁명은 새 재료·기계를 넘어 ‘공장’이라는 새 제조 방식을 낳았다 — 피아노 제조의 견습생 상점 → 공장제 변화가 그 예",
+          ] },
+          { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
+        ],
+      },
       /* ── 고등부 · 고3 ─────────────────────────────────────────── */
       {
         id: "high-vocab",
