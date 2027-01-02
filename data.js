@@ -2734,6 +2734,45 @@ window.SITE_DATA = {
           { t: "note", text: "고2 어법·독해 자료와 함께 보세요. 민락 프라임 영어전문학원 · 상담 031-876-8858" },
         ],
       },
+      {
+        id: "go2-2026-03-20",
+        group: "high",
+        grade: "고2",
+        tag: "2026년 3월 학평 · 20번",
+        skillType: ["reading", "vocab", "grammar"],
+        downloadUrl: "downloads/go2-2026-03-20.pdf",
+        title: "고2 2026년 3월 학평 영어 20번 — 전환기를 새 네트워크 구축의 발판으로 (풀버전 분석)",
+        summary: "2026년 3월 고2 학평 영어영역 20번 지문 상세 분석 + 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전 PDF(핵심 요약 포함)",
+        content: [
+          { t: "h", text: "① 한눈에" },
+          { t: "list", items: [
+            "출처: 2026년 3월 고2 전국연합학력평가 영어영역 20번 · 정답 ⑤",
+            "핵심 소재: 새로운 상황으로의 전환기 — '초집중'의 함정과 '새로운 네트워크'의 필요성",
+            "주제: 전환기를 새로운 네트워크를 구축하는 발판으로 삼아야 한다",
+            "제목: Don't Stay Laser-Focused: Build New Networks in Transition",
+          ] },
+          { t: "h", text: "② 글의 흐름 (도입 → 전환 → 결론)" },
+          { t: "list", items: [
+            "도입(S1~S2): 새 상황에서 '새로운 것'을 숙달하려 사람·활동과의 연결을 줄임",
+            "전환(S3): But that is a mistake. — 그러나 그것은 잘못이다",
+            "근거(S4~S5): 초집중 → 일차원 → 미세 스트레스에 맞설 해결책이 없고, 힘들 때 균형을 맞출 것이 없음",
+            "결론(S6): Instead of staying laser-focused, use this transition as the jumping-off point for building new networks",
+          ] },
+          { t: "h", text: "③ 정답 근거 · 오답 포인트" },
+          { t: "list", items: [
+            "정답 ⑤ — use this transition as the jumping-off point for building new networks가 선택지 ⑤와 그대로 맞물림",
+            "① 연결을 줄여 방해 요소를 없애라는 말은 'that is a mistake'로 반박 — 반대",
+            "② 정기적 휴식, ④ 직업 전문성 향상은 언급 없음 · ③ counterbalance를 '갈등·가치'로 바꿔 말해 틀림",
+          ] },
+          { t: "h", text: "④ 꼭 챙길 어휘 · 구문" },
+          { t: "list", items: [
+            "transition 전환기 · distract A from B A를 B에서 주의를 돌리다 · unidimensional 일차원적인 · remedy 해결책 · microstress 미세 스트레스 · inevitably 불가피하게 · bombard 퍼붓다 · counterbalance 균형을 맞추다 · laser-focused 초집중한 · jumping-off point 도약점 · shape 만들다",
+            "Being too focused can lead to becoming unidimensional. (동명사구 주어 + lead to + 동명사)",
+            "use A as B (A를 B로 삼다) / the jumping-off point for + 동명사 / whom you want to do it with (전치사 with의 목적어)",
+          ] },
+          { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
+        ],
+      },
       /* ── 고등부 · 고3 ─────────────────────────────────────────── */
       {
         id: "high-vocab",
