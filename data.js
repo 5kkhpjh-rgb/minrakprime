@@ -2627,6 +2627,45 @@ window.SITE_DATA = {
         ],
         link: { label: "학원 카페에서 어휘 자료 더 보기", url: "https://cafe.naver.com/gray97vrz" },
       },
+      {
+        id: "go1-2026-03-20",
+        group: "high",
+        grade: "고1",
+        tag: "2026년 3월 학평 · 20번",
+        skillType: ["reading", "vocab", "grammar"],
+        downloadUrl: "downloads/go1-2026-03-20.pdf",
+        title: "고1 2026년 3월 학평 영어 20번 — 자신의 이야기로 청중의 마음을 여는 법 (풀버전 분석)",
+        summary: "2026년 3월 고1 학평 영어영역 20번 지문 상세 분석 + 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전 PDF(핵심 요약 포함)",
+        content: [
+          { t: "h", text: "① 한눈에" },
+          { t: "list", items: [
+            "출처: 2026년 3월 고1 전국연합학력평가 영어영역 20번 · 정답 ② 청중에게 영향을 주려면 화자 자신의 이야기로 유대감을 형성해야 한다.",
+            "핵심 소재: 청중에게 영향을 주는 ‘개인적 이야기’ — 긴 가족 이야기가 아니라 핵심 약력·그 순간의 감정·자기 비하 농담",
+            "주제: 청중에게 영향을 주려면 자신의 이야기로 마음을 열어 유대감을 형성해야 한다",
+            "제목(요약): Open Up and Bond: How Your Own Story Wins an Audience",
+          ] },
+          { t: "h", text: "② 글의 흐름 (주장 → 오해 방지·구체화 → 이유 → 결론)" },
+          { t: "list", items: [
+            "도입·주장(S1): 개인적 이야기·일화로 마음을 여는 것보다 청중에게 영향·감동을 주는 더 나은 방법은 없음",
+            "오해 방지·구체화(S2~S3): 무대에서 긴 가족 휴가 이야기·아기 사진이 아니라, 핵심 약력·그 순간의 감정·자기 비하 농담",
+            "이유(S4~S5): 낯선 청중과 유대감을 형성하고 설득의 토대를 닦는 검증된 방법 — 사람들은 논거가 아니라 ‘당신’과 유대",
+            "결론(S6): 속내를 드러내는 이야기·개인적 결점을 나누면 청중이 당신과 동일시(identify with)할 길이 열림",
+          ] },
+          { t: "h", text: "③ 정답 근거 · 오답 포인트" },
+          { t: "list", items: [
+            "정답 ② — S1 「no better way to influence or stir an audience ~ than by opening up to them with a personal story or anecdote」 + S4 bonding + S5 “bond with you”",
+            "① 전문성 강조 · ③ 통계 자료 · ⑤ 정보를 상세히 설명은 언급 없음(글은 논거가 아니라 ‘당신’과의 유대를 말함)",
+            "④ 사적인 감정 표현을 자제하라는 것은 반대 — ‘그 순간에 느끼는 감정(an emotion that you’re feeling in the moment)’을 나누라고 권함",
+          ] },
+          { t: "h", text: "④ 꼭 챙길 어휘 · 구문" },
+          { t: "list", items: [
+            "influence 영향을 주다 · stir (마음을) 움직이다 · authentically 진정성 있게 · anecdote 일화 · open up 마음을 열다 · biographical 약력의 · self-deprecating 자기 비하의 · tried-and-tested 검증된 · bond 유대감을 형성하다 · lay the groundwork 토대를 닦다 · persuade 설득하다 · harsh 가혹한 · in a vacuum 고립되어 · revealing 속내를 드러내는 · identify with 동일시하다",
+            "It is a tried-and-tested way of bonding with an audience of strangers — and of laying the groundwork for you to then persuade them. (a way of + 동명사 병렬 · for + O + to-v)",
+            "people won’t bond with your arguments in a vacuum, but they will ~ “bond with you” — the person making those arguments (대동사 will · 현재분사 making)",
+          ] },
+          { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
+        ],
+      },
       /* ── 고등부 · 고2 ─────────────────────────────────────────── */
       {
         id: "high-reading",
