@@ -3065,6 +3065,45 @@ window.SITE_DATA = {
           { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
         ],
       },
+      {
+        id: "go2-2026-03-30",
+        group: "high",
+        grade: "고2",
+        tag: "2026년 3월 학평 · 30번",
+        skillType: ["reading", "vocab", "grammar"],
+        downloadUrl: "downloads/go2-2026-03-30.pdf",
+        title: "고2 2026년 3월 학평 영어 30번 — 논문을 넘어, 구조화된 박사 프로그램으로 역량을 넓히기 (풀버전 분석)",
+        summary: "2026년 3월 고2 학평 영어영역 30번 지문 상세 분석 + 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전 PDF(핵심 요약 포함)",
+        content: [
+          { t: "h", text: "① 한눈에" },
+          { t: "list", items: [
+            "출처: 2026년 3월 고2 전국연합학력평가 영어영역 30번 · 정답 ③ (facilitating → hindering)",
+            "핵심 소재: 논문 중심 박사 과정의 ‘깊이’와 ‘좁아진 시야’ — 유럽 대학들의 구조화된 박사 프로그램",
+            "주제: 논문 중심 박사 과정은 시야를 좁혀 다양한 진로 적응을 막을 수 있어, 유럽의 일부 대학은 연구·교과목·전이 가능한 기술 훈련을 결합한 구조화된 프로그램을 도입한다",
+            "제목(요약): Beyond the Thesis: How Structured Doctoral Programmes Broaden Skills for Diverse Careers",
+          ] },
+          { t: "h", text: "② 글의 흐름 (도입 → 전환 → 핵심 → 해결 → 목적)" },
+          { t: "list", items: [
+            "도입~전개(S1~S3): 박사 과정 학생은 특정 주제 연구에 몰두 → 관련 분야·전공 밖 기술을 익힐 시간이 줄어듦",
+            "핵심(S4): 단일한 초점이 지식·기술의 폭을 제한 → 다양한 진로 적응을 ‘막게’ 됨 (③ facilitating이 틀린 자리)",
+            "해결(S5~S6): 유럽의 일부 대학은 한계를 인식하고, 연구+교과목+전이 가능한 기술 훈련을 결합한 구조화된 프로그램을 도입",
+            "목적(S7): 교과목·세미나·워크숍·인턴십으로 더 넓은 기술 세트를 주고 학계 밖 다양한 진로를 대비시킴",
+          ] },
+          { t: "h", text: "③ 정답 근거 · 밑줄 ①~⑤ 문맥 포인트" },
+          { t: "list", items: [
+            "정답 ③ facilitating → hindering — 앞의 limit the breadth(폭을 제한)와 이어지는 자리라 ‘돕는다’가 아니라 ‘막는다’가 와야 함 (limiting·restricting도 가능)",
+            "① thorough(철저한) · ② less(더 적은 시간) · ④ have recognised(한계를 인식해 왔다) · ⑤ transferable skills(전이 가능한 기술) 모두 문맥에 맞음",
+            "어휘 문제 풀이: 문장 구조(주어·동사)를 먼저 잡고, 앞뒤 문맥의 ‘부호(긍정/부정)’를 확인 — facilitating(촉진) ↔ hindering(방해)",
+          ] },
+          { t: "h", text: "④ 꼭 챙길 어휘 · 구문" },
+          { t: "list", items: [
+            "thesis-based 논문 기반의 · deep dive 깊이 파고들기 · thorough 철저한 · narrow 좁히다 · absorbed 몰두한 · acquire 습득하다 · singular 단일한 · facilitate 촉진하다 · adapt 적응하다 · interdisciplinary 학제 간의 · limitation 한계 · recognise 인식하다 · implement 실행하다 · transferable 전이 가능한 · incorporate 포함하다 · curriculum 교육 과정 · beyond academia 학계를 넘어",
+            "spend + 시간 + (in) doing · allow for ~을 가능하게 하다 · result in + 동명사 · combine A with B · By + 동명사(수단) · provide A with B / prepare A for B",
+            "developed는 knowledge and skills를 꾸미는 과거분사(길러진) · potentially facilitating(분사구) 자리에는 앞의 limit과 같은 부정 어휘가 와야 문맥이 맞음",
+          ] },
+          { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
+        ],
+      },
       /* ── 고등부 · 고3 ─────────────────────────────────────────── */
       {
         id: "high-vocab",
