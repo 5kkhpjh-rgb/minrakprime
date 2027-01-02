@@ -2666,6 +2666,45 @@ window.SITE_DATA = {
           { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
         ],
       },
+      {
+        id: "go1-2026-03-21",
+        group: "high",
+        grade: "고1",
+        tag: "2026년 3월 학평 · 21번",
+        skillType: ["reading", "vocab", "grammar"],
+        downloadUrl: "downloads/go1-2026-03-21.pdf",
+        title: "고1 2026년 3월 학평 영어 21번 — 조상의 정원을 누리되 후손의 그늘은 빼앗지 말라 (풀버전 분석)",
+        summary: "2026년 3월 고1 학평 영어영역 21번 지문 상세 분석 + 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전 PDF(핵심 요약 포함)",
+        content: [
+          { t: "h", text: "① 한눈에" },
+          { t: "list", items: [
+            "출처: 2026년 3월 고1 전국연합학력평가 영어영역 21번 · 정답 ⑤ 미래 세대가 마땅히 누려야 할 것을 빼앗다.",
+            "핵심 소재: 세대를 잇는 책임 — 이로쿼이의 ‘7세대 관리’와 조상이 심은 정원의 그늘(미래 세대의 몫)",
+            "주제: 조상이 남긴 혜택을 누리면서도 미래 세대의 그늘을 빼앗지 말고 좋은 선조가 되어야 한다",
+            "제목(요약): Good Ancestors: Do Not Steal the Shade from Our Descendants",
+          ] },
+          { t: "h", text: "② 글의 흐름 (현 상황 → 책임 → 사례 → 결론)" },
+          { t: "list", items: [
+            "현 상황(S1~S2): 인류는 전례 없는 유전적·문화적·환경적 힘을 지녔고 서로 연결 — 한정된 개인이자 더 큰 인류의 일부",
+            "책임(S3): 오늘의 결정은 먼 미래까지 영향 → 좋은 선조가 되어 긴 안목으로 미래 세대의 복지를 상상할 책임",
+            "사례(S4): 이로쿼이의 ‘7세대 관리’ — 모든 결정이 7세대 뒤 자녀에게 미칠 영향을 고려하라는 가르침",
+            "결론(S5·밑줄): 조상이 심은 정원의 그늘을 누리되, 후손의 그늘(미래 세대의 몫)을 빼앗지 말 것",
+          ] },
+          { t: "h", text: "③ 정답 근거 · 오답 포인트" },
+          { t: "list", items: [
+            "정답 ⑤ — steal(빼앗다) + the shade(조상의 정원이 베푸는 그늘 = 미래 세대의 몫) + from our descendants → ‘미래 세대가 마땅히 누려야 할 것을 빼앗다’",
+            "④ ‘미래 세대에게 줄 자원을 돌보다’는 밑줄의 의미가 아니라 글의 주장(해야 할 일)이라 반대 방향 · ① 무시하다 ② 환경 문제 제거 ③ 자녀 탓은 모두 언급 없음·어긋남",
+            "근거: S3 good ancestors·billions of people whose lives will be lived in the world we are making · S4 seven generation stewardship ↔ S5 while we enjoy the gardens planted by our ancestors",
+          ] },
+          { t: "h", text: "④ 꼭 챙길 어휘 · 구문" },
+          { t: "list", items: [
+            "unprecedented 전례 없는 · species 종 · be linked to ~와 연결되다 · embodied 몸을 가진 · be trapped within ~에 갇혀 있다 · far-reaching 광범위한 · ancestor 조상 · take the long view 긴 안목으로 보다 · well-being 복지 · stewardship 관리 · instruct 가르치다 · precious 소중한 · shade 그늘 · descendant 후손 · deserve 누릴 만하다",
+            "Our decisions today have far-reaching impacts that place a responsibility on us to become good ancestors ~ (주격 관계대명사 that · place a responsibility on us + to부정사)",
+            "while we enjoy the gardens planted by our ancestors, we must not steal the shade from our descendants (과거분사 planted 수동 · steal A from B「B에게서 A를 빼앗다」)",
+          ] },
+          { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
+        ],
+      },
       /* ── 고등부 · 고2 ─────────────────────────────────────────── */
       {
         id: "high-reading",
