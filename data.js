@@ -2948,6 +2948,45 @@ window.SITE_DATA = {
           { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
         ],
       },
+      {
+        id: "go2-2026-03-24",
+        group: "high",
+        grade: "고2",
+        tag: "2026년 3월 학평 · 24번",
+        skillType: ["reading", "vocab", "grammar"],
+        downloadUrl: "downloads/go2-2026-03-24.pdf",
+        title: "고2 2026년 3월 학평 영어 24번 — 방이 소리의 경로에 들어올 때, 공간이 입히는 고유한 소리 (풀버전 분석)",
+        summary: "2026년 3월 고2 학평 영어영역 24번 지문 상세 분석 + 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전 PDF(핵심 요약 포함)",
+        content: [
+          { t: "h", text: "① 한눈에" },
+          { t: "list", items: [
+            "출처: 2026년 3월 고2 전국연합학력평가 영어영역 24번 · 정답 ② When Space Enters the Sound’s Route to the Ear",
+            "핵심 소재: 방(공간)마다 고유한 ‘소리’ — 방이 안에 담긴 오디오 신호에 자기 특성을 입혀 소리를 바꿈",
+            "주제: 공간이 소리의 신호 경로에 들어오면 소리가 달라져 방마다 다르게 들린다",
+            "제목: When Space Enters the Sound’s Route to the Ear",
+          ] },
+          { t: "h", text: "② 글의 흐름 (도입 → 대조 → 확장)" },
+          { t: "list", items: [
+            "도입(S1~S2): 방은 자기만의 ‘소리’를 가짐 — 방이 담긴 오디오 신호에 자기 특성을 입힘(놀라운 사실)",
+            "대조 1(S3~S5): 헤드폰 소리는 어디서나 똑같음 — 방이 그 재생 신호 경로에 없기 때문",
+            "대조 2(S6~S7): 스피커 소리는 방마다 다름(때로 극적으로) — 이제 방이 신호 경로에 들어왔기 때문",
+            "확장(S8~S9): 같은 방에서도 스피커 위치·이동에 따라 달라지고, 악기 녹음도 방·마이크 위치에 따라 달라짐",
+          ] },
+          { t: "h", text: "③ 정답 근거 · 오답 포인트" },
+          { t: "list", items: [
+            "정답 ② — Space = 방(공간) · Enters the Sound’s Route = is (now) part of the signal path (S5 ↔ S7 대조)",
+            "① 헤드폰 vs 스피커 우열 비교 아님 · ③ 악기 녹음은 S9의 예시일 뿐 · ④ ‘신호 전달 일반 원리’가 아니라 공간의 영향",
+            "⑤ Consistent(일정한)를 좇는다는 것은 내용의 반대 — 글은 공간이 바뀌면 소리가 달라진다고 말함",
+          ] },
+          { t: "h", text: "④ 꼭 챙길 어휘 · 구문" },
+          { t: "list", items: [
+            "impose (특성을) 입히다 · characteristic 특성 · contained within ~ 안에 담긴 · remarkable 놀라운 · acoustical 음향의 · playback 재생 · signal path 신호 경로 · loudspeaker 스피커 · set up 설치하다 · dramatically 극적으로 · location 위치 · similarly 마찬가지로 · microphone 마이크",
+            "That’s because the room is not part of that playback signal path. ↔ that is because the room is now part of the signal path. — 글의 핵심 대조",
+            "contained(과거분사) · coming(현재분사) · the headphones(복수) → sound · Every room where ~ will cause the sound you hear to be different(cause + O + to-v)",
+          ] },
+          { t: "note", text: "상세분석 · 10단계 워크북 · 서술형 대비 · 변형 10문항 풀버전은 아래 PDF 다운로드 / 인쇄로 보세요." },
+        ],
+      },
       /* ── 고등부 · 고3 ─────────────────────────────────────────── */
       {
         id: "high-vocab",
