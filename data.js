@@ -2992,6 +2992,48 @@ window.SITE_DATA = {
           { t: "note", text: "핵심 어휘 20개·어법·중요 구문 14개 전체(자체 예문)는 아래 PDF 다운로드 / 인쇄로 보세요. 상세 본문 분석지는 학원 수업·상담 시 별도 제공합니다." },
         ],
       },
+      {
+        id: "high2-eng1-chunjae-jsk-l1",
+        group: "high",
+        grade: "고2",
+        tag: "출판사별 변형 · 천재(조수경) 1과",
+        skillType: ["reading", "vocab", "grammar"],
+        publisher: "천재(조수경)",
+        publisherTab: "english",
+        downloadUrl: "downloads/high2-eng1-chunjae-jsk-l1-guide.pdf",
+        title: "고2 천재(조수경) 1과 — 핵심 어휘·어법·중요구문 가이드",
+        summary: "단원 핵심 요약 + 학습 가이드 PDF(핵심 어휘 20 · 목표어법·어법 3대 풀이 틀 · 중요 구문 14 자체 예문)",
+        content: [
+          { t: "h", text: "① 단원 정보" },
+          { t: "list", items: [
+            "단원: 고2 영어I · 천재(조수경) — Lesson 1. For a Satisfying Life (본문: Life Is a Journey to Be Experienced)",
+            "주제: 다양한 경험을 통한 진로 탐색과 성장",
+            "소재: 온라인 잡지 편집자의 수영 · 연극 · 조경 건축가 · 글쓰기 경험담 (Read More: Embrace Experiences)",
+          ] },
+          { t: "h", text: "② 목표어법 2가지" },
+          { t: "list", items: [
+            "분사 -ing·-ed: 느끼는 사람은 -ed, 원인은 -ing — 예) The lecture was boring, so I got bored. · 분사구문 leaving me exhausted",
+            "전치사 뒤 동명사 · to부정사 결합: in making · about becoming · after leaving — 예) He succeeded in finishing the project early. / She decided to join the debate club.",
+          ] },
+          { t: "h", text: "③ 어법 3대 풀이 틀 체크포인트" },
+          { t: "list", items: [
+            "시작은 주어·동사부터 → ① 분사: 현재분사(-ing) 뒤 명사 / 과거분사(-ed) 뒤 전치사·부사·없음",
+            "② 절의 연결: 문장이 완전하면 접속사·관계부사 / 불완전하면 관계사",
+            "③ 수의 일치: 주어와 동사의 간격을 멀리 두고 단·복수 판단",
+          ] },
+          { t: "h", text: "④ 핵심 어휘 20 · 중요 구문 14" },
+          { t: "list", items: [
+            "어휘: editor · honored · subscriber · concern · fond of · competition · demanding · exhausted · rehearsal · confident · go blank · encourage · landscape architect · dimensions · thoroughly · hospitalized · relief · passion · potential 등 20개",
+            "구문: be honored to R · many of + 복수명사 · 전치사 + 동명사 · ask + O + to R · suggest that S + V원형 · so ~ that · more and more + 형용사 · the more A, the more B · This is because · A as well as B · in order to R · thanks to 등 14개",
+          ] },
+          { t: "h", text: "⑤ 함정 포인트" },
+          { t: "list", items: [
+            "suggest·advise + that S (should) + 동사원형 ↔ ask·inspire·encourage + 목적어 + to부정사",
+            "‘느끼는 사람’ → -ed(tired·interested) / ‘원인이 되는 것’ → -ing(boring·interesting) · go blank · pick it up",
+          ] },
+          { t: "note", text: "핵심 어휘 20개·어법·중요 구문 14개 전체(자체 예문)는 아래 PDF 다운로드 / 인쇄로 보세요. 상세 본문 분석지는 학원 수업·상담 시 별도 제공합니다." },
+        ],
+      },
     ],
     /* ─────────────────────────────────────────────────────────────
        출판사별 변형문제 디렉터리 (2022 개정 · 서술형·객관식)
